@@ -31,6 +31,12 @@ This guide shows how to connect to the Quantus (QTC) pool on PF Pool with the of
 
 Payouts use PPS by default. To switch to PPLNS, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
 
+### Payouts
+
+- **PPS earnings unlock**: after 20 minutes
+- **Payout schedule**: every hour
+- **Minimum payout**: 0.1 QTC
+
 ### Connection Notes
 
 - **Connection type**: Port `7000` accepts both encrypted (TLS) and plain connections. For the official miner, just use `quantus.pearlfortune.org:7000`. For third-party miners, keep the protocol prefix and options exactly as shown in each example. If you change them, the miner may fail to connect.
