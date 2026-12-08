@@ -58,8 +58,8 @@ Official miner examples use port `443`. Use `jp.pearlfortune.org:443` as an alte
 Download and enter the extracted directory:
 
 ```sh
-wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.2/pearlfortune-v2.4.2.tar.gz \
-&& tar vxzf pearlfortune-v2.4.2.tar.gz \
+wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz \
+&& tar vxzf pearlfortune-v2.4.5.tar.gz \
 && cd pearlfortune
 ```
 
@@ -102,7 +102,7 @@ The official Pearl Fortune HiveOS flight sheet selects the CUDA executable autom
                 "url": "global.pearlfortune.org:443",
                 "miner": "pearlfortune",
                 "template": "%WAL%",
-                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.2/pearlfortune-v2.4.2.tar.gz",
+                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz",
                 "user_config": ""
             },
             "pool_geo": [
@@ -123,7 +123,7 @@ docker run -d \
     --name pearl-miner \
     --restart unless-stopped \
     --gpus all \
-    pearlfortune/pearl-miner:v2.4.2 \
+    pearlfortune/pearl-miner:v2.4.5 \
     --proxy global.pearlfortune.org:443 \
     --address YOUR_PRL_ADDRESS \
     --worker "$(hostname)"
@@ -479,7 +479,7 @@ After starting the miner, check all three results:
 
 A successful download or HiveOS import alone does not prove that mining works. If the process exits immediately, inspect its log and try the same miner command directly. Check the miner's GPU support before changing a tested pool URL or protocol setting.
 
-## Power-Save Controls (Linux, v2.4.2+)
+## Power-Save Controls (Linux, v2.4.5+)
 
 Five hidden driver settings can lower the power a card draws while mining, mostly on RTX 50 cards. The miner writes them once at startup and restores the original values when it exits. It never picks a value by itself unless you ask for a power-save level.
 
