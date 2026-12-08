@@ -5,7 +5,7 @@
 本指南说明如何使用 Pearl Fortune 官方矿工或第三方挖矿软件连接 PF Pool。
 
 - [官方网站](https://pearlfortune.org/)
-- [Discord](https://discord.gg/aDJwPb3rW)
+- [Discord](https://discord.gg/s6Hpcer4rK)
 - [官方矿工与版本发布](https://github.com/pearlfortune/pearl-miner)
 - [官方 Docker 镜像](https://hub.docker.com/r/pearlfortune/pearl-miner)
 
