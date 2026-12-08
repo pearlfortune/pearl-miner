@@ -5,7 +5,7 @@
 Pearl Fortune pool setup for the official miner and third-party mining software.
 
 - [Website](https://pearlfortune.org/)
-- [Discord](https://discord.gg/aDJwPb3rW)
+- [Discord](https://discord.gg/s6Hpcer4rK)
 - [Official miner and releases](https://github.com/pearlfortune/pearl-miner)
 - [Official Docker image](https://hub.docker.com/r/pearlfortune/pearl-miner)
 
