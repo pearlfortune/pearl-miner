@@ -251,20 +251,18 @@ peakminer.exe --coin quantus -o quantus.pearlfortune.org:7000 -u YOUR_QTC_ADDRES
 
 [OneZeroMiner 发布页](https://github.com/OneZeroMiner/onezerominer/releases)
 
-> 必须加 `--no-cert-validation`，否则连不上。
-
 **Linux**
 
 ```sh
 wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.7/onezerominer-linux-1.8.7.tar.gz
 tar xzf onezerominer-linux-1.8.7.tar.gz && cd onezerominer-linux
-./onezerominer -a quantus -o ssl://quantus.pearlfortune.org:7000 -w YOUR_QTC_ADDRESS --worker $(hostname) --no-cert-validation
+./onezerominer -a quantus -o quantus.pearlfortune.org:7000 -w YOUR_QTC_ADDRESS --worker $(hostname)
 ```
 
 **Windows**
 
 ```sh
-onezerominer.exe -a quantus -o ssl://quantus.pearlfortune.org:7000 -w YOUR_QTC_ADDRESS --worker rig01 --no-cert-validation
+onezerominer.exe -a quantus -o quantus.pearlfortune.org:7000 -w YOUR_QTC_ADDRESS --worker rig01
 ```
 
 **HiveOS**
@@ -281,13 +279,13 @@ onezerominer.exe -a quantus -o ssl://quantus.pearlfortune.org:7000 -w YOUR_QTC_A
             "miner": "custom",
             "miner_alt": "onezerominer",
             "miner_config": {
-                "url": "ssl://quantus.pearlfortune.org:7000",
+                "url": "quantus.pearlfortune.org:7000",
                 "algo": "quantus",
                 "miner": "onezerominer",
                 "template": "%WAL%.%WORKER_NAME%",
                 "pass": "x",
                 "install_url": "https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.7/onezerominer-1.8.7.tar.gz",
-                "user_config": "--no-cert-validation"
+                "user_config": ""
             },
             "pool_geo": []
         }
