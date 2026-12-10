@@ -45,15 +45,15 @@ Payouts use PPS by default. To switch to PPLNS, contact an admin on [Discord](ht
 
 ## Official Pearl Fortune Miner
 
-Requires **v2.4.5 or later**. **0% miner fee** for QTC.
+Requires **v2.4.6 or later**. **0% miner fee** for QTC.
 
 ### Linux (NVIDIA)
 
 Download, extract, and enter the folder:
 
 ```sh
-wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz \
-&& tar vxzf pearlfortune-v2.4.5.tar.gz \
+wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.6/pearlfortune-v2.4.6.tar.gz \
+&& tar vxzf pearlfortune-v2.4.6.tar.gz \
 && cd pearlfortune
 ```
 
@@ -98,7 +98,7 @@ The flight sheet picks the right CUDA build for your driver automatically. Impor
                 "url": "quantus.pearlfortune.org:7000",
                 "miner": "pearlfortune",
                 "template": "%WAL%",
-                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz",
+                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.6/pearlfortune-v2.4.6.tar.gz",
                 "user_config": "--algorithm quantus"
             },
             "pool_geo": []
@@ -120,7 +120,7 @@ docker run -d \
     --name pearl-miner-qtc \
     --restart unless-stopped \
     --gpus all \
-    pearlfortune/pearl-miner:v2.4.5 \
+    pearlfortune/pearl-miner:v2.4.6 \
     --algorithm quantus \
     --proxy quantus.pearlfortune.org:7000 \
     --address YOUR_QTC_ADDRESS \
