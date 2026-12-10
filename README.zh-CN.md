@@ -58,8 +58,8 @@
 下载并进入解压目录：
 
 ```sh
-wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz \
-&& tar vxzf pearlfortune-v2.4.5.tar.gz \
+wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.6/pearlfortune-v2.4.6.tar.gz \
+&& tar vxzf pearlfortune-v2.4.6.tar.gz \
 && cd pearlfortune
 ```
 
@@ -102,7 +102,7 @@ Pearl Fortune 官方 HiveOS 飞行表会根据当前驱动自动选择 CUDA 程�
                 "url": "global.pearlfortune.org:443",
                 "miner": "pearlfortune",
                 "template": "%WAL%",
-                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.5/pearlfortune-v2.4.5.tar.gz",
+                "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.6/pearlfortune-v2.4.6.tar.gz",
                 "user_config": ""
             },
             "pool_geo": [
@@ -123,7 +123,7 @@ docker run -d \
     --name pearl-miner \
     --restart unless-stopped \
     --gpus all \
-    pearlfortune/pearl-miner:v2.4.5 \
+    pearlfortune/pearl-miner:v2.4.6 \
     --proxy global.pearlfortune.org:443 \
     --address YOUR_PRL_ADDRESS \
     --worker "$(hostname)"
@@ -479,7 +479,7 @@ onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortu
 
 下载成功或 HiveOS 导入成功，不代表已经正常挖矿。如果进程启动后立即退出，请先查看日志，并用同一条矿工命令直接运行以定位错误。修改已测试的矿池地址或协议设置之前，先确认矿工支持该显卡。
 
-## 省电设置（Linux，v2.4.5 起）
+## 省电设置（Linux，v2.4.6 起）
 
 显卡有 5 项隐藏的驱动设置，调低后能降低挖矿时的功耗，主要对 RTX 50 系有效。矿工在启动时写一次，退出时恢复原值。除非你要求使用省电档位，矿工不会自己选值。
 
