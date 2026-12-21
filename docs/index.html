@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PF Miner – NVIDIA GPU Miner for Pearl, Quantus &amp; Proxima</title>
+  <meta name="description" content="NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX). 0% fee on PF Pool. Runs on Linux, Windows, HiveOS and Docker. Build your start command in seconds.">
+  <link rel="canonical" href="https://miner.pearlfortune.org/">
+  <link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/">
+  <link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/">
+  <link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://miner.pearlfortune.org/">
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PF Miner">
+  <meta property="og:title" content="PF Miner – NVIDIA GPU Miner for Pearl, Quantus &amp; Proxima">
+  <meta property="og:description" content="NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX). 0% fee on PF Pool. Runs on Linux, Windows, HiveOS and Docker. Build your start command in seconds.">
+  <meta property="og:url" content="https://miner.pearlfortune.org/">
+  <meta property="og:image" content="https://miner.pearlfortune.org/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PF Miner – NVIDIA GPU Miner for Pearl, Quantus &amp; Proxima">
+  <meta name="twitter:description" content="NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX). 0% fee on PF Pool. Runs on Linux, Windows, HiveOS and Docker. Build your start command in seconds.">
+  <meta name="twitter:image" content="https://miner.pearlfortune.org/assets/og-en.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PF Miner", "alternateName": "pearl-miner", "description": "NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX). 0% fee on PF Pool. Runs on Linux, Windows, HiveOS and Docker. Build your start command in seconds.", "url": "https://miner.pearlfortune.org/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, HiveOS, Docker", "softwareVersion": "2.4.9", "downloadUrl": "https://github.com/pearlfortune/pearl-miner/releases/latest", "image": "https://miner.pearlfortune.org/assets/og-en.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pearl Fortune", "url": "https://pearlfortune.org/"}, "sameAs": ["https://github.com/pearlfortune/pearl-miner"]}</script>
+  <link rel="icon" href="assets/pf-logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=srv1221b">
+  <script defer src="app.js?v=srv1221"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the miner fee?", "acceptedAnswer": {"@type": "Answer", "text": "No miner fee for PRL and QTC on PF Pool. On other pools the fee is 1% for PRL and PROX and 2% for QTC. Pool fees are separate; check the pool's website. DEVFEE in the log shows the current fee."}}, {"@type": "Question", "name": "Which GPUs and drivers are supported?", "acceptedAnswer": {"@type": "Answer", "text": "NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs. RTX 50 series cards need driver 575 or later. Tesla V100 uses the CUDA 12 binary on Linux and needs a driver below 580 on HiveOS."}}, {"@type": "Question", "name": "I don't have a PRL address yet.", "acceptedAnswer": {"@type": "Answer", "text": "Create one with the official web wallet or desktop wallet, or use a PRL deposit address from an exchange."}}, {"@type": "Question", "name": "How do I mine Pearl on HiveOS?", "acceptedAnswer": {"@type": "Answer", "text": "Add a PRL wallet in HiveOS, generate the flight sheet JSON on this page, import it and apply it to your rig. Backup pool addresses and tuning flags go in Extra config arguments. Don't use them together with HiveOS overclocking. See the HiveOS guide."}}, {"@type": "Question", "name": "How do I run it on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Download and extract the Windows package, set WALLET to your address and WORKER to the computer name in start-miner.bat, then double-click it. You can also open Command Prompt in the folder and run the command from this page. Tuning flags are not supported on Windows. See the Windows guide."}}, {"@type": "Question", "name": "How do I add a backup pool?", "acceptedAnswer": {"@type": "Answer", "text": "Repeat --proxy. The miner switches to the next pool after about 60 seconds offline and returns when the primary recovers. It only switches between the pools you list and never adds others on its own."}}, {"@type": "Question", "name": "How do I know it is working, and where are my earnings?", "acceptedAnswer": {"@type": "Answer", "text": "accepted=true in the log means the pool accepted a share. On PF Pool, enter your address at pearlfortune.org to see hashrate and earnings. For other pools, check their websites."}}, {"@type": "Question", "name": "The miner exits right after starting.", "acceptedAnswer": {"@type": "Answer", "text": "Run nvidia-smi to check the driver, read the last lines of the log, and make sure no other program is using the GPUs. On Windows, remove tuning flags."}}, {"@type": "Question", "name": "My antivirus flags the miner.", "acceptedAnswer": {"@type": "Answer", "text": "Check where you downloaded it. Get PF Miner only from GitHub Releases or Docker Hub."}}]}</script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="116 154 920 574"><path fill="currentColor" transform="translate(0 864) scale(.1 -.1)" d="M3410 7003 c-19 -2 -107 -10 -195 -18 -206 -19 -247 -30 -445 -124 -91 -44 -205 -96 -255 -117 -134 -56 -195 -96 -266 -171 -35 -38 -127 -131 -205 -208 -275 -273 -323 -337 -383 -516 -45 -134 -68 -182 -128 -266 -97 -138 -147 -289 -178 -533 -9 -74 -34 -224 -56 -333 -44 -227 -59 -381 -62 -657 -2 -224 3 -265 73 -530 27 -102 56 -225 65 -275 68 -378 94 -462 182 -602 74 -119 104 -181 142 -293 19 -57 45 -113 66 -140 202 -262 221 -281 319 -315 108 -38 167 -67 285 -139 82 -50 164 -90 245 -120 67 -24 168 -63 223 -85 167 -67 231 -76 518 -76 297 0 328 5 487 81 99 47 135 59 233 75 134 23 197 44 283 97 177 107 312 230 312 284 0 59 -40 85 -220 141 -73 23 -139 51 -178 76 -91 59 -288 256 -399 398 -53 69 -112 135 -132 148 -86 57 -228 58 -396 5 -192 -61 -318 -47 -406 47 -65 68 -211 327 -264 468 -109 289 -162 753 -116 1006 12 64 28 187 36 275 42 433 52 456 390 850 169 198 194 222 249 249 67 32 200 55 361 62 152 7 205 -5 300 -63 33 -21 129 -79 213 -130 359 -218 476 -331 637 -614 68 -118 128 -207 229 -335 68 -86 104 -145 168 -275 45 -91 132 -257 193 -370 62 -113 140 -259 173 -326 34 -67 89 -159 123 -205 67 -92 90 -135 139 -251 39 -96 93 -179 164 -257 30 -32 87 -103 126 -158 90 -122 150 -185 266 -278 50 -40 124 -110 165 -156 201 -227 349 -366 511 -480 222 -156 297 -199 424 -242 60 -21 145 -58 188 -82 135 -77 141 -78 416 -83 317 -5 705 11 785 33 93 24 193 76 270 139 139 114 189 147 338 220 274 134 371 243 446 500 34 115 53 158 109 246 89 138 106 191 152 470 16 102 42 235 56 295 14 61 36 157 49 215 33 141 45 286 45 525 0 292 -9 353 -104 675 -21 69 -50 202 -66 295 -42 243 -69 320 -160 455 -55 81 -74 123 -110 240 -41 132 -60 169 -127 248 -59 70 -69 88 -118 204 -65 153 -106 191 -278 253 -171 62 -224 95 -447 280 -210 173 -352 206 -900 209 -286 1 -315 -5 -518 -105 -122 -61 -167 -77 -315 -114 -279 -70 -249 -53 -534 -302 -145 -126 -211 -198 -277 -300 -54 -84 -91 -117 -171 -154 -33 -15 -89 -47 -125 -71 -145 -99 -218 -91 -425 46 -99 66 -145 109 -381 349 -310 316 -325 328 -551 446 -92 49 -203 107 -245 130 -99 53 -198 77 -373 91 -77 5 -186 19 -243 30 -97 19 -287 25 -402 13z m3715 -938 c253 -60 388 -128 523 -262 153 -154 204 -173 451 -173 196 0 222 -9 322 -109 83 -84 123 -140 270 -372 196 -311 209 -354 229 -749 5 -113 17 -232 25 -265 32 -127 36 -191 20 -298 -9 -56 -27 -191 -41 -299 -38 -302 -70 -399 -180 -548 -138 -188 -248 -261 -413 -276 -97 -9 -159 6 -388 98 -220 87 -268 115 -423 240 -119 95 -122 99 -275 293 -211 268 -247 317 -282 395 -90 196 -115 237 -185 316 -85 94 -274 416 -353 599 -83 192 -152 317 -230 415 -205 258 -195 393 44 625 40 39 99 104 132 146 78 103 92 110 340 173 292 74 310 76 414 51z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1A11 11 0 0 0 8.5 22.43c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.13-2.95-.12-.28-.49-1.39.1-2.91 0 0 .93-.3 3.04 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.63.12 2.91a4.3 4.3 0 0 1 1.12 2.95c0 4.23-2.58 5.16-5.03 5.43.39.34.75 1.01.75 2.04v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 4.8Q7 3.7 9.4 3.3L10 4.6Q12 4.3 14 4.6L14.7 3.3Q17 3.7 19 4.8Q23 10 23 17.2Q20 19.6 16.4 20.5L15 18.3L17.2 17.1L16.6 16.7Q12 18.9 7.4 16.7L6.8 17.1L9 18.3L7.6 20.5Q4 19.6 1 17.2Q1 10 5 4.8M10.3 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0M17.7 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h4m5 0h9"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16Q3 16 3 14V5q0-2 2-2h9q2 0 2 1.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pool" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 16C3 13 8 9 7.4 6 7 1 10 0 12 0q5 0 5 6c0 5 5 7 3 11l2 3-5 3-2-1H9l-2 1-5-2zm5-6q-5 9 3 10t3-10l-3 1zm1-3-1 1 3 2 3-2-2-1zm1-2a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0m4 0a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5l8-1.1V11H2zm9.5-1.4L22 2v9H11.5zM2 12.5h8V20l-8-1.1zm9.5 0H22V22l-10.5-1.7z"/></symbol>
+    <symbol id="hive" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 0 10 5.8v5.5l-5-2.8V8l-5-3-5 3v.5l-5 2.8V5.8zM2 13l5-2.8V16l5 3 5-3v-5.8l5 2.8v5.2L12 24 2 18.2zM12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/></symbol>
+    <symbol id="docker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.5 12.5H15q3 0 4-1-1.6-2-.5-4 2 1 2.4 3 1-1 3 .2-.7 2.5-4 2.7Q17 21 9 21t-8.5-8.5M2 9h3v2.6H2zm4 0h3v2.6H6zm4 0h3v2.6h-3zm4 0h3v2.6h-3zM6 5.5h3v2.6H6zm4 0h3v2.6h-3zM10 2h3v2.6h-3z"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top"><svg><use href="#brand"/></svg>PF Miner</a>
+      <div class="external">
+        <a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#discord"/></svg><span>Discord</span></a>
+      </div>
+      <nav id="lang" aria-label="Language"><svg aria-hidden="true"><use href="#globe"/></svg><a href="./" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="zh/" hreflang="zh-CN" lang="zh-CN" title="中文">中文</a><a href="ru/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>PF Miner <span id="ver">v2.4.9</span></h1>
+        <p data-i="subtitle">NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).</p>
+        <ul class="facts"><li data-i="factFee">0% fee on PF Pool</li><li>Linux · Windows · HiveOS · Docker</li><li data-i="factGpu">RTX 20–50 series</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://github.com/pearlfortune/pearl-miner/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg><span data-i="download">Download PF Miner</span></a>
+          <a class="secondary" href="https://github.com/pearlfortune/pearl-miner/blob/main/README.md" target="_blank" rel="noopener"><svg><use href="#book"/></svg><span data-i="docs">Docs</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="start" class="more"><h2 data-i="builder">Start mining</h2>
+    <div class="card startGrid">
+      <div class="config">
+        <div class="band">
+        <h3 class="step"><span class="num">1</span><span data-i="step1">Choose a pool</span></h3>
+        <div class="pair">
+          <div class="select" id="coinSelect"><span id="coinLabel" data-i="coin">Coin</span><button id="coin" aria-labelledby="coinLabel coin" aria-expanded="false" aria-controls="coins"><img class="token" src="assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="coins" hidden><button aria-pressed="true"><img class="token" src="assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span></button><button aria-pressed="false"><img class="token" src="assets/coin-qtc.svg" alt="">QTC<span class="fullName">Quantus</span></button><button aria-pressed="false"><span class="token" aria-hidden="true">P</span>PROX<span class="fullName">Proxima</span></button></div></div>
+          <div class="select" id="poolSelect"><div class="labelRow"><span id="poolLabel" data-i="pool">Pool</span><a id="poolSite" href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org ↗</a></div><button id="poolBtn" aria-labelledby="poolLabel poolBtn" aria-expanded="false" aria-controls="pools"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF Pool</span><span class="fee">Fee 0%</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="pools" hidden><button aria-pressed="true"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF Pool</span><span class="fee">Fee 0%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Kryptex</span><span class="fee paid">Fee 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Peryn</span><span class="fee paid">Fee 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>F2Pool</span><span class="fee paid">Fee 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>HeroMiners</span><span class="fee paid">Fee 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>LuckyPool</span><span class="fee paid">Fee 1%</span></button></div></div>
+        </div>
+        <div><span id="srvLabel" data-i="servers">Pool addresses</span><div id="servers" role="group" aria-labelledby="srvLabel"><button aria-pressed="true" id="srv-0"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">global.pearlfortune.org:443</span><span class="area">Global</span></button><button aria-pressed="true" id="srv-1"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">jp.pearlfortune.org:443</span><span class="area">Japan</span></button></div><p class="srvHint" id="serversHint" data-i="serversHint">Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.</p></div>
+        </div>
+        <div class="band">
+        <h3 class="step"><span class="num">2</span><span id="osLabel" data-i="step2">Choose your system</span></h3>
+        <div id="systems" role="group" aria-labelledby="osLabel"><button aria-pressed="true" id="sys-linux"><svg aria-hidden="true"><use href="#linux"></use></svg>Linux</button><button aria-pressed="false" id="sys-windows"><svg aria-hidden="true"><use href="#windows"></use></svg>Windows</button><button aria-pressed="false" id="sys-hive"><svg aria-hidden="true"><use href="#hive"></use></svg>HiveOS</button><button aria-pressed="false" id="sys-docker"><svg aria-hidden="true"><use href="#docker"></use></svg>Docker</button></div>
+        </div>
+        <div class="band">
+        <h3 class="step"><span class="num">3</span><span data-i="step3">Enter your address</span></h3>
+        <div class="row2 rowAddr">
+        <div id="addressGroup">
+          <div class="labelRow"><label id="addrLabel" for="address">PRL payout address</label><button id="help" aria-controls="wallet" aria-expanded="false" data-i="help">Need an address?</button></div>
+          <input id="address" placeholder="Address starting with prl1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="addrError">
+          <div class="error" id="addrError" aria-live="polite"></div>
+          <div class="notes" id="wallet" hidden>
+            <a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener" data-i="web">Web wallet ↗</a>
+            <a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true#release-pearl-wallet-v3.0.0" target="_blank" rel="noopener" data-i="desktop">Desktop wallet ↗</a>
+            <p data-i="exchange">You can also use a PRL deposit address from an exchange.</p>
+          </div>
+        </div>
+        <div id="workerGroup"><label for="worker"><span data-i="worker">Worker name</span> <small data-i="optional">(optional)</small></label>
+          <input id="worker" placeholder="Defaults to hostname" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="workerError">
+          <div class="error" id="workerError" aria-live="polite"></div>
+        </div>
+        </div>
+        <div class="row2">
+        <details id="advanced"><summary><svg class="lead"><use href="#sliders"/></svg><span class="ocTitle"><span data-i="advanced">Overclocking</span><small data-i="optional">(optional)</small></span><span class="ocHive" id="hiveOcNote" data-i="hiveOc" hidden>Use this or HiveOS OC, not both</span><span id="ocState">Not set</span><span class="error" id="advancedError"></span><svg class="chev"><use href="#down"/></svg></summary>
+          <div id="tuning"><p data-i="tuning">Overclocking requires root. Leave a field blank to omit that setting. A fan value of 0 stops the fans.</p><div class="pair" id="ocFields"><label>Core offset<input id="co" placeholder="MHz" autocomplete="off" aria-describedby="coError" aria-invalid="false"><span class="error" id="coError"></span></label><label>Lock core clock<input id="cc" placeholder="MHz" autocomplete="off" aria-describedby="ccError" aria-invalid="false"><span class="error" id="ccError"></span></label><label>Memory offset<input id="mo" placeholder="MHz" autocomplete="off" aria-describedby="moError" aria-invalid="false"><span class="error" id="moError"></span></label><label>Lock memory clock<input id="mc" placeholder="MHz" autocomplete="off" aria-describedby="mcError" aria-invalid="false"><span class="error" id="mcError"></span></label><label>Power limit<input id="pl" placeholder="W" autocomplete="off" aria-describedby="plError" aria-invalid="false"><span class="error" id="plError"></span></label><label>Fan<input id="fan" placeholder="%" autocomplete="off" aria-describedby="fanError" aria-invalid="false"><span class="error" id="fanError"></span></label></div></div>
+        </details>
+        <label class="legacy"><input type="checkbox" id="old"><span id="oldLabel">Use the CUDA 12 binary (Tesla V100)</span></label>
+        </div>
+        </div>
+      </div>
+      <div class="band last">
+      <h3 class="step"><span class="num">4</span><span data-i="step4">Copy and run</span></h3>
+      <div class="result">
+        <div id="before" class="hint"></div>
+        <div class="console">
+          <div class="consoleBar">
+            <span><svg><use href="#terminal"/></svg><span id="file">Linux terminal</span></span>
+            <button id="copyBtn" class="primary" aria-live="polite"><svg aria-hidden="true"><use href="#copy"></use></svg>Copy command</button>
+          </div>
+          <pre id="output" tabindex="0" dir="ltr"><span class="syntax">wget</span> https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.9/pearlfortune-v2.4.9.<span class="syntax">tar</span>.gz
+<span class="syntax">tar</span> xzf pearlfortune-v2.4.9.<span class="syntax">tar</span>.gz &amp;&amp; <span class="syntax">cd</span> pearlfortune
+"$(./pick-miner.sh)" \
+  <span class="syntax">--proxy</span> global.pearlfortune.org:443 \
+  <span class="syntax">--proxy</span> jp.pearlfortune.org:443 \
+  <span class="syntax">--address</span> <mark>YOUR_PRL_ADDRESS</mark> \
+  <span class="syntax">--worker</span> <mark>"$(hostname)"</mark></pre>
+        </div>
+        <div class="hint" id="after"><svg aria-hidden="true"><use href="#info"></use></svg><div>Closing the terminal stops the miner. Use screen to keep it running.</div></div>
+        <div class="hint" id="success"><svg aria-hidden="true"><use href="#ok"></use></svg><div>When you see <code>accepted=true</code> in the log, the pool has accepted a share. Enter your address at <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> to check hashrate and earnings.</div></div>
+      </div>
+      </div>
+    </div>
+    </section>
+    <section id="support" class="more"><h2 data-i="support">Compatibility &amp; fees</h2>
+      <div class="card supportGrid">
+        <div><h3 data-i="gpu">Supported GPUs</h3><p data-i="hardware">NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.</p><p data-i="driver">RTX 50 series cards require driver 575 or later.</p></div>
+        <div><table><thead><tr><th data-i="coin">Coin</th><th data-i="algorithm">Algorithm</th><th data-i="pf">PF Pool</th><th data-i="others">Other pools</th></tr></thead>
+          <tbody><tr><td>PRL <span>Pearl</span></td><td>pearlhash</td><td>0%</td><td>1%</td></tr>
+          <tr><td>QTC <span>Quantus</span></td><td>quantus</td><td>0%</td><td>2%</td></tr>
+          <tr><td>PROX <span>Proxima</span></td><td>proxima</td><td data-i="na">N/A</td><td>1%</td></tr></tbody>
+        </table><p data-i="fees">Miner fees only. Pool fees are separate.</p></div>
+      </div>
+    </section>
+    <section id="features" class="more"><h2 data-i="features">Features</h2><div class="card" id="featureList"><div class="feat"><h3>Power saving</h3><div><p>PRL on Linux only. With the core clock locked, RTX 50 series GPUs used about 2–7% less power in tests with little change in hashrate.</p><code>--power-save 1</code></div></div><div class="feat"><h3>GPU tuning</h3><div><p>Set power limits, core and memory clocks, and fan speeds per GPU as root on Linux and HiveOS. Unavailable on Windows or PROX. On HiveOS, put them in Extra config arguments and leave HiveOS overclocking off.</p></div></div><div class="feat"><h3>GPU isolation</h3><div><p>If a GPU hangs, it stays offline until the miner restarts. Other GPUs keep mining. Enabled by default.</p><code>--gpu-hang-isolate on</code></div></div><div class="feat"><h3>Pool failover</h3><div><p>Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.</p></div></div><div class="feat"><h3>Live dashboard</h3><div><p>Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.</p><code>--tui</code></div></div></div></section>
+    <section id="guides" class="more"><h2>Guides</h2><div class="card guideList"><a href="linux/"><b>Linux guide</b><span>Start with one command, keep it running, tune GPUs</span></a><a href="windows/"><b>Windows guide</b><span>Double-click the .bat or use Command Prompt</span></a><a href="hiveos/"><b>HiveOS guide</b><span>Import a flight sheet, backup pools and tuning</span></a><a href="docker/"><b>Docker guide</b><span>One docker run command</span></a></div></section>
+    <section id="about" class="more"><h2>About PF Miner</h2><div class="card"><div class="feat"><h3>PF Miner</h3><div><p>A command-line NVIDIA GPU miner from Pearl Fortune (PF Pool) for Pearl, Quantus and Proxima. There is no miner fee on PF Pool. Official builds are published only on <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> and <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a>.</p></div></div><div class="feat"><h3>Pearl (PRL)</h3><div><p>The network from <a href="https://pearlresearch.ai/" target="_blank" rel="noopener">Pearl Research Labs</a>, algorithm pearlhash. PF Miner works with PF Pool, Kryptex, Peryn, F2Pool, HeroMiners and LuckyPool.</p></div></div><div class="feat"><h3>Quantus (QTC)</h3><div><p><a href="https://www.quantus.com/" target="_blank" rel="noopener">Quantus</a> is a quantum-secure cryptocurrency, algorithm quantus. PF Miner works with PF Pool, Kryptex, LuckyPool, HeroMiners, 2Miners and F2Pool.</p></div></div><div class="feat"><h3>Proxima (PROX)</h3><div><p>Algorithm proxima, mined on the <a href="https://prox.innovlab.cc/" target="_blank" rel="noopener">InnovLab</a> pool. Linux and Docker only.</p></div></div></div></section>
+    <section id="faq" class="more"><h2>FAQ</h2><div class="card faq"><details><summary><h3>What is the miner fee?</h3><svg class="chev"><use href="#down"/></svg></summary><p>No miner fee for PRL and QTC on PF Pool. On other pools the fee is 1% for PRL and PROX and 2% for QTC. Pool fees are separate; check the pool's website. <code>DEVFEE</code> in the log shows the current fee.</p></details><details><summary><h3>Which GPUs and drivers are supported?</h3><svg class="chev"><use href="#down"/></svg></summary><p>NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs. RTX 50 series cards need driver 575 or later. Tesla V100 uses the CUDA 12 binary on Linux and needs a driver below 580 on HiveOS.</p></details><details><summary><h3>I don't have a PRL address yet.</h3><svg class="chev"><use href="#down"/></svg></summary><p>Create one with the official <a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener">web wallet</a> or <a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true" target="_blank" rel="noopener">desktop wallet</a>, or use a PRL deposit address from an exchange.</p></details><details><summary><h3>How do I mine Pearl on HiveOS?</h3><svg class="chev"><use href="#down"/></svg></summary><p>Add a PRL wallet in HiveOS, generate the flight sheet JSON on this page, import it and apply it to your rig. Backup pool addresses and tuning flags go in Extra config arguments. Don't use them together with HiveOS overclocking. See the <a href="hiveos/">HiveOS guide</a>.</p></details><details><summary><h3>How do I run it on Windows?</h3><svg class="chev"><use href="#down"/></svg></summary><p>Download and extract the Windows package, set <code>WALLET</code> to your address and <code>WORKER</code> to the computer name in <code>start-miner.bat</code>, then double-click it. You can also open Command Prompt in the folder and run the command from this page. Tuning flags are not supported on Windows. See the <a href="windows/">Windows guide</a>.</p></details><details><summary><h3>How do I add a backup pool?</h3><svg class="chev"><use href="#down"/></svg></summary><p>Repeat <code>--proxy</code>. The miner switches to the next pool after about 60 seconds offline and returns when the primary recovers. It only switches between the pools you list and never adds others on its own.</p></details><details><summary><h3>How do I know it is working, and where are my earnings?</h3><svg class="chev"><use href="#down"/></svg></summary><p><code>accepted=true</code> in the log means the pool accepted a share. On PF Pool, enter your address at <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> to see hashrate and earnings. For other pools, check their websites.</p></details><details><summary><h3>The miner exits right after starting.</h3><svg class="chev"><use href="#down"/></svg></summary><p>Run <code>nvidia-smi</code> to check the driver, read the last lines of the log, and make sure no other program is using the GPUs. On Windows, remove tuning flags.</p></details><details><summary><h3>My antivirus flags the miner.</h3><svg class="chev"><use href="#down"/></svg></summary><p>Check where you downloaded it. Get PF Miner only from <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> or <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a>.</p></details></div></section>
+  </main>
+  <footer class="wrap"><a href="#top" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a data-i="docs" href="https://github.com/pearlfortune/pearl-miner/blob/main/README.md" target="_blank" rel="noopener">Docs</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
+</body>
+</html>

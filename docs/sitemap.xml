@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://miner.pearlfortune.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/linux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/linux/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/linux/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/linux/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/zh/linux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/linux/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/linux/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/linux/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/ru/linux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/linux/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/linux/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/linux/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/windows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/windows/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/windows/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/windows/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/zh/windows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/windows/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/windows/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/windows/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/ru/windows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/windows/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/windows/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/windows/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/hiveos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/zh/hiveos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/ru/hiveos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/docker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/docker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/docker/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/docker/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/zh/docker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/docker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/docker/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/docker/"/>
+  </url>
+  <url>
+    <loc>https://miner.pearlfortune.org/ru/docker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/docker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/docker/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/docker/"/>
+  </url>
+</urlset>

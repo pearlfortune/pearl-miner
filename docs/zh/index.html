@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PF Miner – Pearl、Quantus、Proxima NVIDIA 显卡挖矿软件</title>
+  <meta name="description" content="PF Miner 是 NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），PF 矿池抽水 0%。支持 Linux、Windows、HiveOS 和 Docker，在线生成启动命令。">
+  <link rel="canonical" href="https://miner.pearlfortune.org/zh/">
+  <link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/">
+  <link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/">
+  <link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://miner.pearlfortune.org/">
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PF Miner">
+  <meta property="og:title" content="PF Miner – Pearl、Quantus、Proxima NVIDIA 显卡挖矿软件">
+  <meta property="og:description" content="PF Miner 是 NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），PF 矿池抽水 0%。支持 Linux、Windows、HiveOS 和 Docker，在线生成启动命令。">
+  <meta property="og:url" content="https://miner.pearlfortune.org/zh/">
+  <meta property="og:image" content="https://miner.pearlfortune.org/assets/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PF Miner – Pearl、Quantus、Proxima NVIDIA 显卡挖矿软件">
+  <meta name="twitter:description" content="PF Miner 是 NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），PF 矿池抽水 0%。支持 Linux、Windows、HiveOS 和 Docker，在线生成启动命令。">
+  <meta name="twitter:image" content="https://miner.pearlfortune.org/assets/og-zh.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PF Miner", "alternateName": "pearl-miner", "description": "PF Miner 是 NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），PF 矿池抽水 0%。支持 Linux、Windows、HiveOS 和 Docker，在线生成启动命令。", "url": "https://miner.pearlfortune.org/zh/", "inLanguage": "zh-CN", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, HiveOS, Docker", "softwareVersion": "2.4.9", "downloadUrl": "https://github.com/pearlfortune/pearl-miner/releases/latest", "image": "https://miner.pearlfortune.org/assets/og-zh.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pearl Fortune", "url": "https://pearlfortune.org/"}, "sameAs": ["https://github.com/pearlfortune/pearl-miner"]}</script>
+  <link rel="icon" href="../assets/pf-logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=srv1221b">
+  <script defer src="../app.js?v=srv1221"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "PF Miner 收多少抽水？", "acceptedAnswer": {"@type": "Answer", "text": "在 PF 矿池挖 PRL 和 QTC 不收软件抽水。连接其他矿池时，PRL 和 PROX 为 1%，QTC 为 2%。矿池手续费另计，以矿池网站为准。日志里的 DEVFEE 显示当前抽水。"}}, {"@type": "Question", "name": "支持哪些显卡和驱动？", "acceptedAnswer": {"@type": "Answer", "text": "NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。Tesla V100 在 Linux 上用 CUDA 12 版本，在 HiveOS 上要用低于 580 的驱动。"}}, {"@type": "Question", "name": "还没有 PRL 地址怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "可以用官方网页钱包或电脑钱包创建，也可以用交易所的 PRL 充值地址。"}}, {"@type": "Question", "name": "怎么在 HiveOS 上挖 Pearl？", "acceptedAnswer": {"@type": "Answer", "text": "在 HiveOS 添加 PRL 钱包，用本页生成飞行表 JSON 并导入，再应用到矿机。备用矿池地址和超频参数写在飞行表「其他参数」里，超频不要和 HiveOS 自带超频同时使用。详见 HiveOS 教程。"}}, {"@type": "Question", "name": "Windows 怎么运行？", "acceptedAnswer": {"@type": "Answer", "text": "下载 Windows 版压缩包并解压，在 start-miner.bat 里把 WALLET 改成你的地址、WORKER 改成电脑名，然后双击运行。也可以在解压目录打开命令提示符，运行本页生成的命令。Windows 不支持超频参数。详见 Windows 教程。"}}, {"@type": "Question", "name": "怎么设置备用矿池？", "acceptedAnswer": {"@type": "Answer", "text": "重复添加 --proxy。主矿池断开约 60 秒后切换到下一个，恢复后切回。只会在你填写的矿池之间切换，不会自动加入其他矿池。"}}, {"@type": "Question", "name": "怎么确认在正常挖矿？去哪查收益？", "acceptedAnswer": {"@type": "Answer", "text": "日志出现 accepted=true 就是矿池已收下份额。在 PF 矿池挖矿，到 pearlfortune.org 输入地址查看算力和收益；其他矿池到各自网站查询。"}}, {"@type": "Question", "name": "一启动就退出怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先运行 nvidia-smi 检查驱动，再看终端最后几行日志，确认显卡没有被其他程序占用。Windows 请移除超频参数。"}}, {"@type": "Question", "name": "杀毒软件报警怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "请核对下载来源，只从 GitHub Releases 或 Docker Hub 获取 PF Miner。"}}]}</script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="116 154 920 574"><path fill="currentColor" transform="translate(0 864) scale(.1 -.1)" d="M3410 7003 c-19 -2 -107 -10 -195 -18 -206 -19 -247 -30 -445 -124 -91 -44 -205 -96 -255 -117 -134 -56 -195 -96 -266 -171 -35 -38 -127 -131 -205 -208 -275 -273 -323 -337 -383 -516 -45 -134 -68 -182 -128 -266 -97 -138 -147 -289 -178 -533 -9 -74 -34 -224 -56 -333 -44 -227 -59 -381 -62 -657 -2 -224 3 -265 73 -530 27 -102 56 -225 65 -275 68 -378 94 -462 182 -602 74 -119 104 -181 142 -293 19 -57 45 -113 66 -140 202 -262 221 -281 319 -315 108 -38 167 -67 285 -139 82 -50 164 -90 245 -120 67 -24 168 -63 223 -85 167 -67 231 -76 518 -76 297 0 328 5 487 81 99 47 135 59 233 75 134 23 197 44 283 97 177 107 312 230 312 284 0 59 -40 85 -220 141 -73 23 -139 51 -178 76 -91 59 -288 256 -399 398 -53 69 -112 135 -132 148 -86 57 -228 58 -396 5 -192 -61 -318 -47 -406 47 -65 68 -211 327 -264 468 -109 289 -162 753 -116 1006 12 64 28 187 36 275 42 433 52 456 390 850 169 198 194 222 249 249 67 32 200 55 361 62 152 7 205 -5 300 -63 33 -21 129 -79 213 -130 359 -218 476 -331 637 -614 68 -118 128 -207 229 -335 68 -86 104 -145 168 -275 45 -91 132 -257 193 -370 62 -113 140 -259 173 -326 34 -67 89 -159 123 -205 67 -92 90 -135 139 -251 39 -96 93 -179 164 -257 30 -32 87 -103 126 -158 90 -122 150 -185 266 -278 50 -40 124 -110 165 -156 201 -227 349 -366 511 -480 222 -156 297 -199 424 -242 60 -21 145 -58 188 -82 135 -77 141 -78 416 -83 317 -5 705 11 785 33 93 24 193 76 270 139 139 114 189 147 338 220 274 134 371 243 446 500 34 115 53 158 109 246 89 138 106 191 152 470 16 102 42 235 56 295 14 61 36 157 49 215 33 141 45 286 45 525 0 292 -9 353 -104 675 -21 69 -50 202 -66 295 -42 243 -69 320 -160 455 -55 81 -74 123 -110 240 -41 132 -60 169 -127 248 -59 70 -69 88 -118 204 -65 153 -106 191 -278 253 -171 62 -224 95 -447 280 -210 173 -352 206 -900 209 -286 1 -315 -5 -518 -105 -122 -61 -167 -77 -315 -114 -279 -70 -249 -53 -534 -302 -145 -126 -211 -198 -277 -300 -54 -84 -91 -117 -171 -154 -33 -15 -89 -47 -125 -71 -145 -99 -218 -91 -425 46 -99 66 -145 109 -381 349 -310 316 -325 328 -551 446 -92 49 -203 107 -245 130 -99 53 -198 77 -373 91 -77 5 -186 19 -243 30 -97 19 -287 25 -402 13z m3715 -938 c253 -60 388 -128 523 -262 153 -154 204 -173 451 -173 196 0 222 -9 322 -109 83 -84 123 -140 270 -372 196 -311 209 -354 229 -749 5 -113 17 -232 25 -265 32 -127 36 -191 20 -298 -9 -56 -27 -191 -41 -299 -38 -302 -70 -399 -180 -548 -138 -188 -248 -261 -413 -276 -97 -9 -159 6 -388 98 -220 87 -268 115 -423 240 -119 95 -122 99 -275 293 -211 268 -247 317 -282 395 -90 196 -115 237 -185 316 -85 94 -274 416 -353 599 -83 192 -152 317 -230 415 -205 258 -195 393 44 625 40 39 99 104 132 146 78 103 92 110 340 173 292 74 310 76 414 51z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1A11 11 0 0 0 8.5 22.43c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.13-2.95-.12-.28-.49-1.39.1-2.91 0 0 .93-.3 3.04 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.63.12 2.91a4.3 4.3 0 0 1 1.12 2.95c0 4.23-2.58 5.16-5.03 5.43.39.34.75 1.01.75 2.04v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 4.8Q7 3.7 9.4 3.3L10 4.6Q12 4.3 14 4.6L14.7 3.3Q17 3.7 19 4.8Q23 10 23 17.2Q20 19.6 16.4 20.5L15 18.3L17.2 17.1L16.6 16.7Q12 18.9 7.4 16.7L6.8 17.1L9 18.3L7.6 20.5Q4 19.6 1 17.2Q1 10 5 4.8M10.3 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0M17.7 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h4m5 0h9"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16Q3 16 3 14V5q0-2 2-2h9q2 0 2 1.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pool" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 16C3 13 8 9 7.4 6 7 1 10 0 12 0q5 0 5 6c0 5 5 7 3 11l2 3-5 3-2-1H9l-2 1-5-2zm5-6q-5 9 3 10t3-10l-3 1zm1-3-1 1 3 2 3-2-2-1zm1-2a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0m4 0a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5l8-1.1V11H2zm9.5-1.4L22 2v9H11.5zM2 12.5h8V20l-8-1.1zm9.5 0H22V22l-10.5-1.7z"/></symbol>
+    <symbol id="hive" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 0 10 5.8v5.5l-5-2.8V8l-5-3-5 3v.5l-5 2.8V5.8zM2 13l5-2.8V16l5 3 5-3v-5.8l5 2.8v5.2L12 24 2 18.2zM12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/></symbol>
+    <symbol id="docker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.5 12.5H15q3 0 4-1-1.6-2-.5-4 2 1 2.4 3 1-1 3 .2-.7 2.5-4 2.7Q17 21 9 21t-8.5-8.5M2 9h3v2.6H2zm4 0h3v2.6H6zm4 0h3v2.6h-3zm4 0h3v2.6h-3zM6 5.5h3v2.6H6zm4 0h3v2.6h-3zM10 2h3v2.6h-3z"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top"><svg><use href="#brand"/></svg>PF Miner</a>
+      <div class="external">
+        <a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#discord"/></svg><span>Discord</span></a>
+      </div>
+      <nav id="lang" aria-label="Language"><svg aria-hidden="true"><use href="#globe"/></svg><a href="../" hreflang="en" lang="en" title="English">EN</a><a href="../zh/" hreflang="zh-CN" lang="zh-CN" title="中文" aria-current="page">中文</a><a href="../ru/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>PF Miner <span id="ver">v2.4.9</span></h1>
+        <p data-i="subtitle">NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX）。</p>
+        <ul class="facts"><li data-i="factFee">PF 矿池抽水 0%</li><li>Linux · Windows · HiveOS · Docker</li><li data-i="factGpu">RTX 20–50 系</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://github.com/pearlfortune/pearl-miner/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg><span data-i="download">下载 PF Miner</span></a>
+          <a class="secondary" href="https://github.com/pearlfortune/pearl-miner/blob/main/README.zh-CN.md" target="_blank" rel="noopener"><svg><use href="#book"/></svg><span data-i="docs">使用文档</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="start" class="more"><h2 data-i="builder">开始挖矿</h2>
+    <div class="card startGrid">
+      <div class="config">
+        <div class="band">
+        <h3 class="step"><span class="num">1</span><span data-i="step1">选择矿池</span></h3>
+        <div class="pair">
+          <div class="select" id="coinSelect"><span id="coinLabel" data-i="coin">币种</span><button id="coin" aria-labelledby="coinLabel coin" aria-expanded="false" aria-controls="coins"><img class="token" src="../assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="coins" hidden><button aria-pressed="true"><img class="token" src="../assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span></button><button aria-pressed="false"><img class="token" src="../assets/coin-qtc.svg" alt="">QTC<span class="fullName">Quantus</span></button><button aria-pressed="false"><span class="token" aria-hidden="true">P</span>PROX<span class="fullName">Proxima</span></button></div></div>
+          <div class="select" id="poolSelect"><div class="labelRow"><span id="poolLabel" data-i="pool">矿池</span><a id="poolSite" href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org ↗</a></div><button id="poolBtn" aria-labelledby="poolLabel poolBtn" aria-expanded="false" aria-controls="pools"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF 矿池</span><span class="fee">抽水 0%</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="pools" hidden><button aria-pressed="true"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF 矿池</span><span class="fee">抽水 0%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Kryptex</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Peryn</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>F2Pool</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>HeroMiners</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>LuckyPool</span><span class="fee paid">抽水 1%</span></button></div></div>
+        </div>
+        <div><span id="srvLabel" data-i="servers">矿池地址</span><div id="servers" role="group" aria-labelledby="srvLabel"><button aria-pressed="true" id="srv-0"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">global.pearlfortune.org:443</span><span class="area">全球</span></button><button aria-pressed="true" id="srv-1"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">jp.pearlfortune.org:443</span><span class="area">日本</span></button></div><p class="srvHint" id="serversHint" data-i="serversHint">可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。</p></div>
+        </div>
+        <div class="band">
+        <h3 class="step"><span class="num">2</span><span id="osLabel" data-i="step2">选择系统</span></h3>
+        <div id="systems" role="group" aria-labelledby="osLabel"><button aria-pressed="true" id="sys-linux"><svg aria-hidden="true"><use href="#linux"></use></svg>Linux</button><button aria-pressed="false" id="sys-windows"><svg aria-hidden="true"><use href="#windows"></use></svg>Windows</button><button aria-pressed="false" id="sys-hive"><svg aria-hidden="true"><use href="#hive"></use></svg>HiveOS</button><button aria-pressed="false" id="sys-docker"><svg aria-hidden="true"><use href="#docker"></use></svg>Docker</button></div>
+        </div>
+        <div class="band">
+        <h3 class="step"><span class="num">3</span><span data-i="step3">填写收款地址</span></h3>
+        <div class="row2 rowAddr">
+        <div id="addressGroup">
+          <div class="labelRow"><label id="addrLabel" for="address">PRL 收款地址</label><button id="help" aria-controls="wallet" aria-expanded="false" data-i="help">没有地址？</button></div>
+          <input id="address" placeholder="输入以 prl1 开头的地址" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="addrError">
+          <div class="error" id="addrError" aria-live="polite"></div>
+          <div class="notes" id="wallet" hidden>
+            <a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener" data-i="web">官方网页钱包 ↗</a>
+            <a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true#release-pearl-wallet-v3.0.0" target="_blank" rel="noopener" data-i="desktop">官方电脑钱包 ↗</a>
+            <p data-i="exchange">也可以使用交易所的 PRL 充值地址。</p>
+          </div>
+        </div>
+        <div id="workerGroup"><label for="worker"><span data-i="worker">矿机名</span> <small data-i="optional">（可选）</small></label>
+          <input id="worker" placeholder="默认使用主机名" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="workerError">
+          <div class="error" id="workerError" aria-live="polite"></div>
+        </div>
+        </div>
+        <div class="row2">
+        <details id="advanced"><summary><svg class="lead"><use href="#sliders"/></svg><span class="ocTitle"><span data-i="advanced">超频</span><small data-i="optional">（可选）</small></span><span class="ocHive" id="hiveOcNote" data-i="hiveOc" hidden>与 HiveOS 自带超频二选一</span><span id="ocState">未设置</span><span class="error" id="advancedError"></span><svg class="chev"><use href="#down"/></svg></summary>
+          <div id="tuning"><p data-i="tuning">显卡超频需要 root 权限。留空则不添加对应参数。风扇填 0 会让风扇停转。</p><div class="pair" id="ocFields"><label>核心偏移<input id="co" placeholder="MHz" autocomplete="off" aria-describedby="coError" aria-invalid="false"><span class="error" id="coError"></span></label><label>锁核心频率<input id="cc" placeholder="MHz" autocomplete="off" aria-describedby="ccError" aria-invalid="false"><span class="error" id="ccError"></span></label><label>显存偏移<input id="mo" placeholder="MHz" autocomplete="off" aria-describedby="moError" aria-invalid="false"><span class="error" id="moError"></span></label><label>锁显存频率<input id="mc" placeholder="MHz" autocomplete="off" aria-describedby="mcError" aria-invalid="false"><span class="error" id="mcError"></span></label><label>功耗上限<input id="pl" placeholder="W" autocomplete="off" aria-describedby="plError" aria-invalid="false"><span class="error" id="plError"></span></label><label>风扇<input id="fan" placeholder="%" autocomplete="off" aria-describedby="fanError" aria-invalid="false"><span class="error" id="fanError"></span></label></div></div>
+        </details>
+        <label class="legacy"><input type="checkbox" id="old"><span id="oldLabel">使用 CUDA 12 版本 (Tesla V100)</span></label>
+        </div>
+        </div>
+      </div>
+      <div class="band last">
+      <h3 class="step"><span class="num">4</span><span data-i="step4">复制命令运行</span></h3>
+      <div class="result">
+        <div id="before" class="hint"></div>
+        <div class="console">
+          <div class="consoleBar">
+            <span><svg><use href="#terminal"/></svg><span id="file">Linux 终端</span></span>
+            <button id="copyBtn" class="primary" aria-live="polite"><svg aria-hidden="true"><use href="#copy"></use></svg>复制命令</button>
+          </div>
+          <pre id="output" tabindex="0" dir="ltr"><span class="syntax">wget</span> https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.9/pearlfortune-v2.4.9.<span class="syntax">tar</span>.gz
+<span class="syntax">tar</span> xzf pearlfortune-v2.4.9.<span class="syntax">tar</span>.gz &amp;&amp; <span class="syntax">cd</span> pearlfortune
+"$(./pick-miner.sh)" \
+  <span class="syntax">--proxy</span> global.pearlfortune.org:443 \
+  <span class="syntax">--proxy</span> jp.pearlfortune.org:443 \
+  <span class="syntax">--address</span> <mark>YOUR_PRL_ADDRESS</mark> \
+  <span class="syntax">--worker</span> <mark>"$(hostname)"</mark></pre>
+        </div>
+        <div class="hint" id="after"><svg aria-hidden="true"><use href="#info"></use></svg><div>关掉终端就会停。要一直跑，放进 screen。</div></div>
+        <div class="hint" id="success"><svg aria-hidden="true"><use href="#ok"></use></svg><div>日志出现 <code>accepted=true</code> 表示矿池已收下份额。在 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入地址查算力和收益。</div></div>
+      </div>
+      </div>
+    </div>
+    </section>
+    <section id="support" class="more"><h2 data-i="support">支持与费率</h2>
+      <div class="card supportGrid">
+        <div><h3 data-i="gpu">支持的显卡</h3><p data-i="hardware">NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。</p><p data-i="driver">RTX 50 系需要 575 或更新的驱动。</p></div>
+        <div><table><thead><tr><th data-i="coin">币种</th><th data-i="algorithm">算法</th><th data-i="pf">PF 矿池</th><th data-i="others">其他矿池</th></tr></thead>
+          <tbody><tr><td>PRL <span>Pearl</span></td><td>pearlhash</td><td>0%</td><td>1%</td></tr>
+          <tr><td>QTC <span>Quantus</span></td><td>quantus</td><td>0%</td><td>2%</td></tr>
+          <tr><td>PROX <span>Proxima</span></td><td>proxima</td><td data-i="na">不支持</td><td>1%</td></tr></tbody>
+        </table><p data-i="fees">表中为软件抽水，矿池手续费另计。</p></div>
+      </div>
+    </section>
+    <section id="features" class="more"><h2 data-i="features">功能特性</h2><div class="card" id="featureList"><div class="feat"><h3>省电模式</h3><div><p>仅限 Linux 上的 PRL。RTX 50 系锁定核心频率后，实测省电约 2%–7%，算力基本不变。</p><code>--power-save 1</code></div></div><div class="feat"><h3>显卡超频</h3><div><p>Linux 和 HiveOS 下以 root 身份逐卡设置功耗上限、核心和显存频率、风扇。Windows 和 PROX 不支持。HiveOS 写在飞行表「其他参数」里，不要同时用 HiveOS 自带超频。</p></div></div><div class="feat"><h3>故障隔离</h3><div><p>单张显卡卡死时，将它隔离到矿工重启，其他卡继续挖矿。默认开启。</p><code>--gpu-hang-isolate on</code></div></div><div class="feat"><h3>备用矿池</h3><div><p>多次指定 --proxy 即可添加备用矿池。主矿池断开 60 秒后自动切换，恢复后切回。</p></div></div><div class="feat"><h3>实时面板</h3><div><p>在终端查看每张卡的算力、温度和份额，每 2 秒刷新。</p><code>--tui</code></div></div></div></section>
+    <section id="guides" class="more"><h2>教程与参考</h2><div class="card guideList"><a href="linux/"><b>Linux 教程</b><span>一条命令启动，后台运行与超频</span></a><a href="windows/"><b>Windows 教程</b><span>双击 bat 或命令提示符运行</span></a><a href="hiveos/"><b>HiveOS 教程</b><span>导入飞行表，备用矿池与超频</span></a><a href="docker/"><b>Docker 教程</b><span>一条 docker run 命令</span></a></div></section>
+    <section id="about" class="more"><h2>关于 PF Miner</h2><div class="card"><div class="feat"><h3>PF Miner</h3><div><p>Pearl Fortune（PF 矿池）发布的 NVIDIA 显卡挖矿软件，在命令行运行，支持 Pearl、Quantus 和 Proxima 三种币。在 PF 矿池挖矿不收软件抽水。正式版本只在 <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> 和 <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a> 发布。</p></div></div><div class="feat"><h3>Pearl（PRL）</h3><div><p><a href="https://pearlresearch.ai/" target="_blank" rel="noopener">Pearl Research Labs</a> 的网络，算法 pearlhash。PF Miner 支持 PF 矿池、Kryptex、Peryn、F2Pool、HeroMiners 和 LuckyPool。</p></div></div><div class="feat"><h3>Quantus（QTC）</h3><div><p><a href="https://www.quantus.com/" target="_blank" rel="noopener">Quantus</a> 是主打抗量子的加密货币，算法 quantus。PF Miner 支持 PF 矿池、Kryptex、LuckyPool、HeroMiners、2Miners 和 F2Pool。</p></div></div><div class="feat"><h3>Proxima（PROX）</h3><div><p>算法 proxima，在 <a href="https://prox.innovlab.cc/" target="_blank" rel="noopener">InnovLab</a> 矿池挖矿，仅支持 Linux 和 Docker。</p></div></div></div></section>
+    <section id="faq" class="more"><h2>常见问题</h2><div class="card faq"><details><summary><h3>PF Miner 收多少抽水？</h3><svg class="chev"><use href="#down"/></svg></summary><p>在 PF 矿池挖 PRL 和 QTC 不收软件抽水。连接其他矿池时，PRL 和 PROX 为 1%，QTC 为 2%。矿池手续费另计，以矿池网站为准。日志里的 <code>DEVFEE</code> 显示当前抽水。</p></details><details><summary><h3>支持哪些显卡和驱动？</h3><svg class="chev"><use href="#down"/></svg></summary><p>NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。Tesla V100 在 Linux 上用 CUDA 12 版本，在 HiveOS 上要用低于 580 的驱动。</p></details><details><summary><h3>还没有 PRL 地址怎么办？</h3><svg class="chev"><use href="#down"/></svg></summary><p>可以用官方<a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener">网页钱包</a>或<a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true" target="_blank" rel="noopener">电脑钱包</a>创建，也可以用交易所的 PRL 充值地址。</p></details><details><summary><h3>怎么在 HiveOS 上挖 Pearl？</h3><svg class="chev"><use href="#down"/></svg></summary><p>在 HiveOS 添加 PRL 钱包，用本页生成飞行表 JSON 并导入，再应用到矿机。备用矿池地址和超频参数写在飞行表「其他参数」里，超频不要和 HiveOS 自带超频同时使用。详见 <a href="hiveos/">HiveOS 教程</a>。</p></details><details><summary><h3>Windows 怎么运行？</h3><svg class="chev"><use href="#down"/></svg></summary><p>下载 Windows 版压缩包并解压，在 <code>start-miner.bat</code> 里把 <code>WALLET</code> 改成你的地址、<code>WORKER</code> 改成电脑名，然后双击运行。也可以在解压目录打开命令提示符，运行本页生成的命令。Windows 不支持超频参数。详见 <a href="windows/">Windows 教程</a>。</p></details><details><summary><h3>怎么设置备用矿池？</h3><svg class="chev"><use href="#down"/></svg></summary><p>重复添加 <code>--proxy</code>。主矿池断开约 60 秒后切换到下一个，恢复后切回。只会在你填写的矿池之间切换，不会自动加入其他矿池。</p></details><details><summary><h3>怎么确认在正常挖矿？去哪查收益？</h3><svg class="chev"><use href="#down"/></svg></summary><p>日志出现 <code>accepted=true</code> 就是矿池已收下份额。在 PF 矿池挖矿，到 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入地址查看算力和收益；其他矿池到各自网站查询。</p></details><details><summary><h3>一启动就退出怎么办？</h3><svg class="chev"><use href="#down"/></svg></summary><p>先运行 <code>nvidia-smi</code> 检查驱动，再看终端最后几行日志，确认显卡没有被其他程序占用。Windows 请移除超频参数。</p></details><details><summary><h3>杀毒软件报警怎么办？</h3><svg class="chev"><use href="#down"/></svg></summary><p>请核对下载来源，只从 <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> 或 <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a> 获取 PF Miner。</p></details></div></section>
+  </main>
+  <footer class="wrap"><a href="#top" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a data-i="docs" href="https://github.com/pearlfortune/pearl-miner/blob/main/README.zh-CN.md" target="_blank" rel="noopener">使用文档</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
+</body>
+</html>
