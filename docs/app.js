@@ -35,7 +35,7 @@ const COINS = {
     ar: { n: 'AriaPool', fee: 1, web: 'https://pool.ariabrain.com/trai.html', one: 1, ...rg('stratum+tls://', 'trai.ariabrain.com:28741', '. hk. sg. us.') },
     tp: { n: 'Tenrai Pool', fee: 1, web: 'https://pool.tenrai-technologies.org/', url: ['stratum+tls://pool.tenrai-technologies.org:28741'] } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
-    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovpool.com/', rec: 1, url: ['fast-hk1.innovpool.com:19701', 'fast-hk2.innovpool.com:19701', 'hk.innovpool.com:19701'] } } } };
+    il: { n: 'InnovPool', fee: 1, web: 'https://prox.innovpool.com/', rec: 1, url: ['fast-hk1.innovpool.com:19701', 'fast-hk2.innovpool.com:19701', 'hk.innovpool.com:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
 // 顺序同 SuanZu 超频:核心偏移、锁核心、显存偏移、锁显存、功耗、风扇
 const OC = { co: ['核心偏移', 'MHz', 'coffset'], cc: ['锁核心频率', 'MHz', 'cclock'], mo: ['显存偏移', 'MHz', 'moffset'], mc: ['锁显存频率', 'MHz', 'mclock'], pl: ['功耗上限', 'W', 'plimit'], fan: ['风扇', '%', 'fan'] };
@@ -277,7 +277,7 @@ function render() {
   ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
     icon('pool'),el('span',{},poolName(p)),
-    ...(p.rec ? [el('span',{className:'rec'},tr('推荐','Recommended'))] : []),  // 推荐矿池:有 PF 矿池的币种推荐 PF,TRAI 推荐 InnovPool,PROX 推荐 InnovLab
+    ...(p.rec ? [el('span',{className:'rec'},tr('推荐','Recommended'))] : []),  // 推荐矿池:有 PF 矿池的币种推荐 PF,TRAI、PROX 推荐 InnovPool
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
   ],key => st.pool = key);
   $('poolSite').href = r.p.web;

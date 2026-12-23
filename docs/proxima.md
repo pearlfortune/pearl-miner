@@ -2,7 +2,7 @@
 
 [English](./proxima.md) | [简体中文](./proxima.zh-CN.md)　·　[Command builder](https://miner.pearlfortune.org/)
 
-## innovlab
+## InnovPool
 
 Miner fee **1%** · [Pool website](https://innovpool.com/)
 
@@ -40,7 +40,7 @@ Import the flight sheet, select your PROX wallet and apply it to the rig. Keep `
 
 ```json
 {
-  "name": "innovlab_PROX",
+  "name": "innovpool_PROX",
   "isFavorite": false,
   "items": [
     {

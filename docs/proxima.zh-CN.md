@@ -2,7 +2,7 @@
 
 [English](./proxima.md) | [简体中文](./proxima.zh-CN.md)　·　[命令生成器](https://miner.pearlfortune.org/zh/)
 
-## innovlab
+## InnovPool
 
 软件抽水 **1%**　·　[矿池官网](https://innovpool.com/)
 
@@ -40,7 +40,7 @@ miner.exe --algorithm proxima --proxy fast-hk1.innovpool.com:19701 --proxy fast-
 
 ```json
 {
-  "name": "innovlab_PROX",
+  "name": "innovpool_PROX",
   "isFavorite": false,
   "items": [
     {
