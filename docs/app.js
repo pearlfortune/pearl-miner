@@ -35,7 +35,7 @@ const COINS = {
     ar: { n: 'AriaPool', fee: 1, web: 'https://pool.ariabrain.com/trai.html', one: 1, ...rg('stratum+tls://', 'trai.ariabrain.com:28741', '. hk. sg. us.') },
     tp: { n: 'Tenrai Pool', fee: 1, web: 'https://pool.tenrai-technologies.org/', url: ['stratum+tls://pool.tenrai-technologies.org:28741'] } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
-    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', rec: 1, url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
+    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovpool.com/', rec: 1, url: ['fast-hk1.innovpool.com:19701', 'fast-hk2.innovpool.com:19701', 'hk.innovpool.com:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
 // 顺序同 SuanZu 超频:核心偏移、锁核心、显存偏移、锁显存、功耗、风扇
 const OC = { co: ['核心偏移', 'MHz', 'coffset'], cc: ['锁核心频率', 'MHz', 'cclock'], mo: ['显存偏移', 'MHz', 'moffset'], mc: ['锁显存频率', 'MHz', 'mclock'], pl: ['功耗上限', 'W', 'plimit'], fan: ['风扇', '%', 'fan'] };

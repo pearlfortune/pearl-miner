@@ -4,7 +4,7 @@
 
 ## innovlab
 
-软件抽水 **1%**　·　[矿池官网](https://innovlab.cc/)
+软件抽水 **1%**　·　[矿池官网](https://innovpool.com/)
 
 将 `0xYOUR_ACCOUNT_ID` 换成你的账户 ID（`0x` 加 64 位十六进制数）。挖 PROX 时请移除超频参数。
 
@@ -19,9 +19,9 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 "$(./pick-miner.sh)" \
   --algorithm proxima \
-  --proxy fast-hk1.innovlab.cc:19701 \
-  --proxy fast-hk2.innovlab.cc:19701 \
-  --proxy hk.innovlab.cc:19701 \
+  --proxy fast-hk1.innovpool.com:19701 \
+  --proxy fast-hk2.innovpool.com:19701 \
+  --proxy hk.innovpool.com:19701 \
   --address 0xYOUR_ACCOUNT_ID \
   --worker "$(hostname)"
 ```
@@ -31,7 +31,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
-miner.exe --algorithm proxima --proxy fast-hk1.innovlab.cc:19701 --proxy fast-hk2.innovlab.cc:19701 --proxy hk.innovlab.cc:19701 --address 0xYOUR_ACCOUNT_ID --worker rig01
+miner.exe --algorithm proxima --proxy fast-hk1.innovpool.com:19701 --proxy fast-hk2.innovpool.com:19701 --proxy hk.innovpool.com:19701 --address 0xYOUR_ACCOUNT_ID --worker rig01
 ```
 
 **HiveOS**
@@ -50,7 +50,7 @@ miner.exe --algorithm proxima --proxy fast-hk1.innovlab.cc:19701 --proxy fast-hk
       "miner": "custom",
       "miner_alt": "pearlfortune",
       "miner_config": {
-        "url": "fast-hk1.innovlab.cc:19701",
+        "url": "fast-hk1.innovpool.com:19701",
         "miner": "pearlfortune",
         "template": "%WAL%",
         "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
@@ -69,9 +69,9 @@ miner.exe --algorithm proxima --proxy fast-hk1.innovlab.cc:19701 --proxy fast-hk
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.10 \
   --algorithm proxima \
-  --proxy fast-hk1.innovlab.cc:19701 \
-  --proxy fast-hk2.innovlab.cc:19701 \
-  --proxy hk.innovlab.cc:19701 \
+  --proxy fast-hk1.innovpool.com:19701 \
+  --proxy fast-hk2.innovpool.com:19701 \
+  --proxy hk.innovpool.com:19701 \
   --address 0xYOUR_ACCOUNT_ID \
   --worker "$(hostname)"
 ```
