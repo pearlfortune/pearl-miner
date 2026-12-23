@@ -2,11 +2,12 @@
 // 写死的版本只作兜底，页面打开后从 GitHub 取最新正式版替换
 let V, REL, TGZ, ZIP;
 const setVersion = v => { V = v; REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`; TGZ = `pearlfortune-v${V}.tar.gz`; ZIP = `miner-windows-v${V}.zip`; };
-setVersion('2.4.9');
+setVersion('2.4.10');
 // 多区域矿池:前缀 + 区域 + 后缀展开成地址,区域名查 AREA;'.' 表示不带区域(矿池按位置分配)
 const AREA = { '.': ['自动', 'Auto'], eu: ['欧洲', 'Europe'], eu1: ['欧洲', 'Europe'], de: ['德国', 'Germany'], fi: ['芬兰', 'Finland'], fr: ['法国', 'France'], pl: ['波兰', 'Poland'],
   tr: ['土耳其', 'Turkey'], ru: ['俄罗斯', 'Russia'], ae: ['阿联酋', 'UAE'], us: ['美国', 'USA'], 'us-east': ['美国东部', 'US East'], 'us-west': ['美国西部', 'US West'], ca: ['加拿大', 'Canada'],
-  br: ['巴西', 'Brazil'], hk: ['香港', 'Hong Kong'], sg: ['新加坡', 'Singapore'], sg1: ['新加坡', 'Singapore'], jp: ['日本', 'Japan'], id: ['印度尼西亚', 'Indonesia'], in: ['印度', 'India'], au: ['澳大利亚', 'Australia'] };
+  br: ['巴西', 'Brazil'], hk: ['香港', 'Hong Kong'], sg: ['新加坡', 'Singapore'], sg1: ['新加坡', 'Singapore'], jp: ['日本', 'Japan'], hk1: ['香港 1', 'Hong Kong 1'], hk2: ['香港 2', 'Hong Kong 2'], eu2: ['欧洲 2', 'Europe 2'],
+  us1: ['美国 1', 'USA 1'], us2: ['美国 2', 'USA 2'], 'hk.': ['香港', 'Hong Kong'], 'sg.': ['新加坡', 'Singapore'], 'us.': ['美国', 'USA'], id: ['印度尼西亚', 'Indonesia'], in: ['印度', 'India'], au: ['澳大利亚', 'Australia'] };
 const rg = (pre, post, list) => {
   const keys = list.split(' ');
   return { url: keys.map(k => pre + (k === '.' ? '' : k) + post), area: keys.map(k => AREA[k.replace(/^-/, '')]) };
@@ -27,6 +28,12 @@ const COINS = {
     m2: { n: '2Miners', fee: 2, web: 'https://2miners.com/qtc-mining-pool', one: 1, url: ['stratum+tcp://qtc.2miners.com:3636', 'stratum+tcp://us-qtc.2miners.com:3636', 'stratum+tcp://asia-qtc.2miners.com:3636'],
       area: [AREA.eu, AREA.us, ['亚洲', 'Asia']] },
     f2: { n: 'F2Pool', fee: 2, web: 'https://www.f2pool.com/coin/quantus', url: ['stratum+tcp://qtc.f2pool.com:4500'], acct: 1 } } },
+  trai: { n: 'TRAI', alg: 'tenrai', ph: 'YOUR_TRAI_ADDRESS', ex: 'trai1 开头', old: 'Tesla V100、TITAN V', pools: {
+    iv: { n: 'InnovPool', fee: 1, web: 'https://trai.innovpool.com/', one: 1, url: ['hk1', 'hk2', 'eu1', 'eu2', 'us1', 'us2'].map(k => `stratum+tls://fast-${k}.innovpool.com:24243`),
+      area: [AREA.hk1, AREA.hk2, ['欧洲 1', 'Europe 1'], AREA.eu2, AREA.us1, AREA.us2] },
+    sn: { n: 'Suprnova', fee: 1, web: 'https://trai.suprnova.cc/', url: ['stratum+tls://trai.suprnova.cc:8686'] },
+    ar: { n: 'AriaPool', fee: 1, web: 'https://pool.ariabrain.com/trai.html', one: 1, ...rg('stratum+tls://', 'trai.ariabrain.com:28741', '. hk. sg. us.') },
+    tp: { n: 'Tenrai Pool', fee: 1, web: 'https://pool.tenrai-technologies.org/', url: ['stratum+tls://pool.tenrai-technologies.org:28741'] } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
     il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
@@ -51,20 +58,21 @@ try {
 } catch { /* Storage may be disabled. The form still works in memory. */ }
 const save = () => { try { localStorage.setItem('pfcmd', JSON.stringify(st)); } catch (e) {} };
 
-// PRL 地址自带校验位(bech32m),错一个字就能发现
-function bech(a) {
+// PRL、TRAI 地址自带校验位(bech32m),错一个字就能发现;hrp 是 1 之前的前缀
+function bech(a, hrp) {
   a = a.toLowerCase(); let c = 1;
   const A = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l', G = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
   const p = v => { const t = c >>> 25; c = ((c & 0x1ffffff) << 5) ^ v; G.forEach((g, i) => { if (t >> i & 1) c ^= g; }); };
-  for (const h of 'prl') p(h.charCodeAt(0) >> 5);
+  for (const h of hrp) p(h.charCodeAt(0) >> 5);
   p(0);
-  for (const h of 'prl') p(h.charCodeAt(0) & 31);
-  for (const h of a.slice(4)) { const i = A.indexOf(h); if (i < 0) return false; p(i); }
+  for (const h of hrp) p(h.charCodeAt(0) & 31);
+  for (const h of a.slice(hrp.length + 1)) { const i = A.indexOf(h); if (i < 0) return false; p(i); }
   return (c >>> 0) === 0x2bc830a3;
 }
 function addrError(coin, acct, a) {
   if (acct) return /^[A-Za-z0-9_-]{2,40}$/.test(a) ? '' : '账号只能有字母、数字、横线和下划线';
-  if (coin === 'prl') return !/^prl1/i.test(a) ? 'PRL 地址以 prl1 开头' : a.length < 40 || !bech(a) ? '地址不对，检查有没有抄错或漏字' : '';
+  if (coin === 'prl') return !/^prl1/i.test(a) ? 'PRL 地址以 prl1 开头' : a.length < 40 || !bech(a, 'prl') ? '地址不对，检查有没有抄错或漏字' : '';
+  if (coin === 'trai') return !/^trai1/i.test(a) ? 'TRAI 地址以 trai1 开头' : a.length < 40 || !bech(a, 'trai') ? '地址不对，检查有没有抄错或漏字' : '';
   if (coin === 'qtc') return /^qz[1-9A-HJ-NP-Za-km-z]{40,60}$/.test(a) ? '' : 'QTC 地址以 qz 开头，检查有没有抄错或漏字';
   return /^(0x)?[0-9a-fA-F]{64}$/.test(a) ? '' : 'PROX 地址是 64 位十六进制，可以带 0x';
 }
@@ -125,7 +133,10 @@ const LANG = document.documentElement.lang.slice(0, 2);
 const ROOT = document.querySelector('link[rel=stylesheet]').getAttribute('href').replace(/style\.css.*$/, '');
 const RU = {
   'Command builder':'Генератор команд', 'Features':'Возможности', 'Compatibility & fees':'Совместимость и комиссии',
-  'NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).':'Майнер Pearl (PRL), Quantus (QTC) и Proxima (PROX) для видеокарт NVIDIA.',
+  'NVIDIA GPU miner for Pearl (PRL), Quantus (QTC), Tenrai (TRAI) and Proxima (PROX).':'Майнер Pearl (PRL), Quantus (QTC), Tenrai (TRAI) и Proxima (PROX) для видеокарт NVIDIA.',
+  'Address starting with trai1':'Адрес с префиксом trai1', 'TRAI addresses start with trai1.':'Адрес TRAI начинается с trai1.',
+  'Invalid TRAI checksum or length. Check the address.':'Неверная контрольная сумма или длина адреса TRAI. Проверьте адрес.',
+  'Hong Kong 1':'Гонконг 1', 'Europe 1':'Европа 1', 'Hong Kong 2':'Гонконг 2', 'Europe 2':'Европа 2', 'USA 1':'США 1', 'USA 2':'США 2',
   '0% fee on PF Pool':'Комиссия майнера на PF Pool — 0%', 'Use this or HiveOS OC, not both':'Разгон здесь или в HiveOS',
   'Choose a pool':'Выберите пул', 'Choose your system':'Выберите систему', 'Enter your address':'Введите адрес', 'Copy and run':'Скопируйте и запустите',
   'RTX 20–50 series':'RTX 20–50', 'Download PF Miner':'Скачать PF Miner', 'Docs':'Документация', 'Start mining':'Начать майнинг',
@@ -170,7 +181,7 @@ const RU = {
 const tr = (zh, english, ru) => LANG === 'zh' ? zh : LANG !== 'ru' ? english : ru ?? RU[english] ?? (console.warn('ru missing:', english), english);
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
-  switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX）。','NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).'],
+  switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）、Tenrai（TRAI）和 Proxima（PROX）。','NVIDIA GPU miner for Pearl (PRL), Quantus (QTC), Tenrai (TRAI) and Proxima (PROX).'],
   factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], hiveOc:['与 HiveOS 自带超频二选一','Use this or HiveOS OC, not both'], step1:['选择矿池','Choose a pool'], step2:['选择系统','Choose your system'], step3:['填写收款地址','Enter your address'], step4:['复制命令运行','Copy and run'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
@@ -192,7 +203,7 @@ const icon = name => {
 };
 const link = (href, label) => el('a',{href,target:'_blank',rel:'noopener'},label);
 const textFor = key => tr(...strings[key]);
-const coinNames = { prl:'Pearl', qtc:'Quantus', prox:'Proxima' };
+const coinNames = { prl:'Pearl', qtc:'Quantus', trai:'Tenrai', prox:'Proxima' };
 const poolName = p => p.site ? textFor('pf') : p.n;
 const ocLabels = {co:'Core offset', cc:'Lock core clock', mo:'Memory offset', mc:'Lock memory clock', pl:'Power limit', fan:'Fan'};
 const validOC = (k, value) => !value || (k === 'fan' ? /^\d{1,3}$/.test(value) && +value <= 100 : /^-?\d{1,5}$/.test(value));
@@ -261,7 +272,7 @@ document.addEventListener('keydown',event => {
 function render() {
   const r = build();
   dropdown('coin','coins',COINS,st.coin,(key,c) => [
-    key === 'prox' ? el('span',{className:'token','aria-hidden':'true'},'P') : el('img',{className:'token',src:ROOT+'assets/coin-'+key+'.svg',alt:''}),
+    key === 'prox' || key === 'trai' ? el('span',{className:'token','aria-hidden':'true'},key === 'prox' ? 'P' : 'T') : el('img',{className:'token',src:ROOT+'assets/coin-'+key+'.svg',alt:''}),
     c.n,el('span',{className:'fullName'},coinNames[key])
   ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
@@ -294,7 +305,7 @@ function render() {
   $('workerGroup').hidden = !r.needWorker;
   $('addrLabel').textContent = tr(r.label, r.p.acct ? 'F2Pool account' : r.c.n+' payout address', r.p.acct ? 'Имя аккаунта F2Pool' : 'Адрес ' + r.c.n + ' для выплат');
   $('address').placeholder = r.p.acct ? tr('输入 F2Pool 账号名，不填地址','Enter your account name, not an address') :
-    {prl:tr('输入以 prl1 开头的地址','Address starting with prl1'),qtc:tr('输入以 qz 开头的地址','Address starting with qz'),prox:tr('64 位十六进制，可带 0x','64 hex digits, optional 0x prefix')}[st.coin];
+    {prl:tr('输入以 prl1 开头的地址','Address starting with prl1'),qtc:tr('输入以 qz 开头的地址','Address starting with qz'),trai:tr('输入以 trai1 开头的地址','Address starting with trai1'),prox:tr('64 位十六进制，可带 0x','64 hex digits, optional 0x prefix')}[st.coin];
   $('address').value = st.addr[addrKey()] || '';
   $('worker').value = st.worker;
   $('worker').placeholder = st.os === 'windows' ? tr('默认 rig01','Defaults to rig01') : tr('默认使用主机名','Defaults to hostname');
@@ -345,7 +356,8 @@ function copyLabel() {
 function preview(r = build()) {
   result = r;
   const error = {prl:!/^prl1/i.test(r.raw) ? 'PRL addresses start with prl1.' : 'Invalid PRL checksum or length. Check the address.',
-    f2:'Use 2–40 letters, numbers, hyphens or underscores.',qtc:'Check the QTC address. It must start with qz.',prox:'Use 64 hex digits with an optional 0x prefix.'};
+    f2:'Use 2–40 letters, numbers, hyphens or underscores.',qtc:'Check the QTC address. It must start with qz.',
+    trai:!/^trai1/i.test(r.raw) ? 'TRAI addresses start with trai1.' : 'Invalid TRAI checksum or length. Check the address.',prox:'Use 64 hex digits with an optional 0x prefix.'};
   $('addrError').textContent = r.err ? tr(r.p.acct ? '账号需 2–40 位，只能用英文字母、数字、横线和下划线' : r.err,error[addrKey()]) : '';
   $('address').setAttribute('aria-invalid',String(!!r.err));
   $('workerError').textContent = r.wErr ? tr(r.wErr,'Use letters, numbers, dots, hyphens or underscores.') : '';

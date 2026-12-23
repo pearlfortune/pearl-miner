@@ -2,13 +2,13 @@
 
 [English](./options.md) | [简体中文](./options.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
-以下选项适用于 v2.4.9。运行 `--help` 可查看本机版本的完整列表。`TIME` 可以写成 `30`、`500ms` 或 `5m`，纯数字表示秒。
+以下选项适用于 v2.4.10。运行 `--help` 可查看本机版本的完整列表。`TIME` 可以写成 `30`、`500ms` 或 `5m`，纯数字表示秒。
 
 ## 挖矿
 
 | 参数 | 作用 |
 | --- | --- |
-| `-a`, `--algorithm NAME` | PRL 用 `pearlhash`，QTC 用 `quantus`，PROX 用 `proxima` |
+| `-a`, `--algorithm NAME` | PRL 用 `pearlhash`，QTC 用 `quantus`，TRAI 用 `tenrai`，PROX 用 `proxima` |
 | `--proxy POOL` | 矿池地址。备用矿池用逗号隔开，或者多写几个 `--proxy` |
 | `--address ADDRESS` | 收款地址或矿池账号 |
 | `--worker NAME` | 矿机名，默认用主机名 |

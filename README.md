@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and Docker.
+Mine Pearl, Quantus, Tenrai and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and Docker.
 
 **[Download latest](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Get started](https://miner.pearlfortune.org/) · [Discord](https://discord.gg/s6Hpcer4rK)
 
@@ -14,6 +14,7 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 | -------- | --------- | ---: | --------------------------- |
 | **PRL**  | pearlhash |   1% | [View](./docs/pearlhash.md) |
 | **QTC**  | quantus   |   2% | [View](./docs/quantus.md)   |
+| **TRAI** | tenrai    |   1% | [View](./docs/tenrai.md)    |
 | **PROX** | proxima   |   1% | [View](./docs/proxima.md)   |
 
 ## Features
@@ -25,7 +26,7 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 
 ## Common options
 
-- `-a` Choose `pearlhash`, `quantus` or `proxima`
+- `-a` Choose `pearlhash`, `quantus`, `tenrai` or `proxima`
 - `--proxy` Pool address. Repeat to add backups
 - `--address` Payout address or pool account
 - `--worker` Worker name. Defaults to the hostname

@@ -60,7 +60,7 @@
   <main class="wrap doc">
     <nav class="crumbs" aria-label="当前位置"><a href="../">PF Miner</a><span aria-hidden="true">/</span><span>HiveOS</span></nav>
     <h1>在 HiveOS 上用 PF Miner 挖 Pearl（PRL）</h1>
-    <p class="lead">挖 QTC、PROX 或换其他矿池，用<a href="../#start">命令生成器</a>生成命令。</p>
+    <p class="lead">挖 QTC、TRAI、PROX 或换其他矿池，用<a href="../#start">命令生成器</a>生成命令。</p>
     <section><h2>准备</h2><ul><li>NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。Tesla V100 要用低于 580 的驱动。</li><li>一个 PRL 收款地址（<code>prl1</code> 开头）。还没有的话，可以用官方<a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener">网页钱包</a>或<a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true" target="_blank" rel="noopener">电脑钱包</a>创建，也可以用交易所的 PRL 充值地址。</li></ul></section><section><h2>添加钱包</h2><p>在 HiveOS 的钱包页面添加一个 PRL 钱包，地址填你的 PRL 收款地址。</p></section><section><h2>导入飞行表</h2><p>在飞行表页面导入下面这段 JSON，选择刚才的 PRL 钱包，保留 <code>%WAL%</code> 占位符，再应用到矿机。</p><pre dir="ltr" tabindex="0"><code>{
   "name": "PF_Pearl",
   "isFavorite": false,
@@ -75,13 +75,13 @@
         "url": "global.pearlfortune.org:443",
         "miner": "pearlfortune",
         "template": "%WAL%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.9/pearlfortune-v2.4.9.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
         "user_config": "--proxy jp.pearlfortune.org:443"
       },
       "pool_geo": []
     }
   ]
-}</code></pre><p>想换矿池或挖 QTC，可以在<a href="../#start">命令生成器</a>里选 HiveOS，直接生成飞行表。</p></section><section><h2>备用矿池与超频</h2><p>第一个矿池地址填在飞行表的矿池地址里，其余地址写成 <code>--proxy</code> 放进「其他参数」（Extra config arguments）。超频参数也写在「其他参数」里，例如：</p><pre dir="ltr" tabindex="0"><code>--gpu-plimit 250 --gpu-cclock 2900 --gpu-coffset 600</code></pre><p>这些超频参数和 HiveOS 自带超频二选一，不要同时使用。</p></section><section><h2>确认在挖矿</h2><p>日志出现 <code>accepted=true</code> 就是矿池已收下份额。到 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入你的地址，查看算力和收益。日志里的 <code>DEVFEE</code> 显示当前软件抽水，在 PF 矿池为 0。</p></section><section><h2>遇到问题</h2><ul><li>杀毒软件报警时，请核对下载来源，只从 <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> 或 <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a> 获取 PF Miner。</li></ul></section>
+}</code></pre><p>想换矿池或挖 QTC、TRAI，可以在<a href="../#start">命令生成器</a>里选 HiveOS，直接生成飞行表。</p></section><section><h2>备用矿池与超频</h2><p>第一个矿池地址填在飞行表的矿池地址里，其余地址写成 <code>--proxy</code> 放进「其他参数」（Extra config arguments）。超频参数也写在「其他参数」里，例如：</p><pre dir="ltr" tabindex="0"><code>--gpu-plimit 250 --gpu-cclock 2900 --gpu-coffset 600</code></pre><p>这些超频参数和 HiveOS 自带超频二选一，不要同时使用。</p></section><section><h2>确认在挖矿</h2><p>日志出现 <code>accepted=true</code> 就是矿池已收下份额。到 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入你的地址，查看算力和收益。日志里的 <code>DEVFEE</code> 显示当前软件抽水，在 PF 矿池为 0。</p></section><section><h2>遇到问题</h2><ul><li>杀毒软件报警时，请核对下载来源，只从 <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> 或 <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a> 获取 PF Miner。</li></ul></section>
     <nav class="docNav" aria-label="更多教程"><a href="../linux/">Linux</a><a href="../windows/">Windows</a><a href="../hiveos/" aria-current="page">HiveOS</a><a href="../docker/">Docker</a></nav>
   </main>
   <footer class="wrap"><a href="../" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>

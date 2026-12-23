@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-使用 NVIDIA 显卡挖 Pearl、Quantus 和 Proxima，支持 Linux、Windows、HiveOS 和 Docker。
+使用 NVIDIA 显卡挖 Pearl、Quantus、Tenrai 和 Proxima，支持 Linux、Windows、HiveOS 和 Docker。
 
 **[下载最新版](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [快速上手](https://miner.pearlfortune.org/zh/) · [Discord](https://discord.gg/s6Hpcer4rK)
 
@@ -14,6 +14,7 @@
 | -------- | --------- | ---: | ------------------------------------- |
 | **PRL**  | pearlhash |   1% | [查看命令](./docs/pearlhash.zh-CN.md) |
 | **QTC**  | quantus   |   2% | [查看命令](./docs/quantus.zh-CN.md)   |
+| **TRAI** | tenrai    |   1% | [查看命令](./docs/tenrai.zh-CN.md)    |
 | **PROX** | proxima   |   1% | [查看命令](./docs/proxima.zh-CN.md)   |
 
 ## 功能特点
@@ -25,7 +26,7 @@
 
 ## 常用参数
 
-- `-a`　选择算法：`pearlhash`、`quantus`、`proxima`
+- `-a`　选择算法：`pearlhash`、`quantus`、`tenrai`、`proxima`
 - `--proxy`　矿池地址，重复添加即为备用矿池
 - `--address`　收款地址或矿池账号
 - `--worker`　矿机名，默认用主机名
