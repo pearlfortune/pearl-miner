@@ -10,12 +10,12 @@ Mine Pearl, Quantus, Tenrai and Proxima with NVIDIA GPUs on Linux, Windows, Hive
 
 > #### PF Miner + PF Pool = Miner fee 0%
 
-| Coin     | Algorithm |  Fee | Commands                    |
-| -------- | --------- | ---: | --------------------------- |
-| **PRL**  | pearlhash |   1% | [View](./docs/pearlhash.md) |
-| **QTC**  | quantus   |   2% | [View](./docs/quantus.md)   |
-| **TRAI** | tenrai    |   1% | [View](./docs/tenrai.md)    |
-| **PROX** | proxima   |   1% | [View](./docs/proxima.md)   |
+| Coin     | Algorithm |  Fee | Recommended pool | Commands                    |
+| -------- | --------- | ---: | ---------------- | --------------------------- |
+| **PRL**  | pearlhash |   1% | PF Pool          | [View](./docs/pearlhash.md) |
+| **QTC**  | quantus   |   2% | PF Pool          | [View](./docs/quantus.md)   |
+| **TRAI** | tenrai    |   1% | InnovPool        | [View](./docs/tenrai.md)    |
+| **PROX** | proxima   |   1% | InnovLab         | [View](./docs/proxima.md)   |
 
 ## Features
 

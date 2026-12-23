@@ -14,14 +14,14 @@ const rg = (pre, post, list) => {
 };
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1, rec: 1 },
     kx: { n: 'Kryptex', fee: 1, web: 'https://pool.kryptex.com/prl', url: ['stratum+ssl://prl.kryptex.network:8048'] },
     py: { n: 'Peryn', fee: 1, web: 'https://peryn.ai/', url: ['stratum+ssl://pool.peryn.ai:3443'] },
     f2: { n: 'F2Pool', fee: 1, web: 'https://www.f2pool.com/coin/pearl', url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 },
     hm: { n: 'HeroMiners', fee: 1, web: 'https://pearl.herominers.com/', one: 1, ...rg('stratum+tcp://', '.pearl.herominers.com:1200', 'de fi fr ru us br hk sg jp') },
     lp: { n: 'LuckyPool', fee: 1, web: 'https://pearl.luckypool.io/', one: 1, ...rg('stratum+tcp://pearl-', '.luckypool.io:3360', 'eu1 pl tr ru us-east us-west br hk sg1 jp in au') } } },
   qtc: { n: 'QTC', alg: 'quantus', ph: 'YOUR_QTC_ADDRESS', ex: 'qz 开头', old: 'RTX 20、GTX 16 / 10、CMP、V100、H100', bat: 'start-qtc.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/quantus', url: ['quantus.pearlfortune.org:7000'], site: 1 },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/quantus', url: ['quantus.pearlfortune.org:7000'], site: 1, rec: 1 },
     kx: { n: 'Kryptex', fee: 2, web: 'https://pool.kryptex.com/qtc', one: 1, ...rg('qtc', '.kryptex.network:8049', '. -eu -us -br -ru -ae -hk -sg') },
     lp: { n: 'LuckyPool', fee: 2, web: 'https://quantus.luckypool.io/', one: 1, ...rg('', '.lproute.com:5660', 'eu pl tr ru us-east us-west ca br hk sg jp id in au') },
     hm: { n: 'HeroMiners', fee: 2, web: 'https://quantus.herominers.com/', one: 1, ...rg('stratum+tcp://', '.quantus.herominers.com:1155', 'de fi fr ru us br hk sg jp') },
@@ -29,13 +29,13 @@ const COINS = {
       area: [AREA.eu, AREA.us, ['亚洲', 'Asia']] },
     f2: { n: 'F2Pool', fee: 2, web: 'https://www.f2pool.com/coin/quantus', url: ['stratum+tcp://qtc.f2pool.com:4500'], acct: 1 } } },
   trai: { n: 'TRAI', alg: 'tenrai', ph: 'YOUR_TRAI_ADDRESS', ex: 'trai1 开头', old: 'Tesla V100、TITAN V', pools: {
-    iv: { n: 'InnovPool', fee: 1, web: 'https://trai.innovpool.com/', one: 1, url: ['hk1', 'hk2', 'eu1', 'eu2', 'us1', 'us2'].map(k => `stratum+tls://fast-${k}.innovpool.com:24243`),
+    iv: { n: 'InnovPool', fee: 1, web: 'https://trai.innovpool.com/', one: 1, rec: 1, url: ['hk1', 'hk2', 'eu1', 'eu2', 'us1', 'us2'].map(k => `stratum+tls://fast-${k}.innovpool.com:24243`),
       area: [AREA.hk1, AREA.hk2, ['欧洲 1', 'Europe 1'], AREA.eu2, AREA.us1, AREA.us2] },
     sn: { n: 'Suprnova', fee: 1, web: 'https://trai.suprnova.cc/', url: ['stratum+tls://trai.suprnova.cc:8686'] },
     ar: { n: 'AriaPool', fee: 1, web: 'https://pool.ariabrain.com/trai.html', one: 1, ...rg('stratum+tls://', 'trai.ariabrain.com:28741', '. hk. sg. us.') },
     tp: { n: 'Tenrai Pool', fee: 1, web: 'https://pool.tenrai-technologies.org/', url: ['stratum+tls://pool.tenrai-technologies.org:28741'] } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
-    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
+    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', rec: 1, url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
 // 顺序同 SuanZu 超频:核心偏移、锁核心、显存偏移、锁显存、功耗、风扇
 const OC = { co: ['核心偏移', 'MHz', 'coffset'], cc: ['锁核心频率', 'MHz', 'cclock'], mo: ['显存偏移', 'MHz', 'moffset'], mc: ['锁显存频率', 'MHz', 'mclock'], pl: ['功耗上限', 'W', 'plimit'], fan: ['风扇', '%', 'fan'] };
@@ -160,7 +160,7 @@ const RU = {
   'Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.':'Чтобы добавить резервные пулы, укажите --proxy несколько раз. Если связи нет 60 секунд, майнер переходит на резервный пул и возвращается на основной, когда тот снова доступен.',
   'Live dashboard':'Панель в терминале',
   'Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.':'Хешрейт, температура и шары по каждой карте прямо в терминале. Обновление каждые 2 секунды.',
-  'Fee ':'Комиссия майнера ', 'Global':'Весь мир', 'Japan':'Япония', 'Auto':'Авто', 'Europe':'Европа', 'Germany':'Германия', 'Finland':'Финляндия', 'France':'Франция', 'Poland':'Польша', 'Turkey':'Турция', 'Russia':'Россия', 'UAE':'ОАЭ', 'USA':'США', 'US East':'США, восток', 'US West':'США, запад', 'Canada':'Канада', 'Brazil':'Бразилия', 'Hong Kong':'Гонконг', 'Singapore':'Сингапур', 'Indonesia':'Индонезия', 'India':'Индия', 'Australia':'Австралия', 'Asia':'Азия',
+  'Fee ':'Комиссия майнера ', 'Recommended':'Рекомендуем', 'Global':'Весь мир', 'Japan':'Япония', 'Auto':'Авто', 'Europe':'Европа', 'Germany':'Германия', 'Finland':'Финляндия', 'France':'Франция', 'Poland':'Польша', 'Turkey':'Турция', 'Russia':'Россия', 'UAE':'ОАЭ', 'USA':'США', 'US East':'США, восток', 'US West':'США, запад', 'Canada':'Канада', 'Brazil':'Бразилия', 'Hong Kong':'Гонконг', 'Singapore':'Сингапур', 'Indonesia':'Индонезия', 'India':'Индия', 'Australia':'Австралия', 'Asia':'Азия',
   'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес с префиксом prl1',
   'Address starting with qz':'Адрес с префиксом qz', '64 hex digits, optional 0x prefix':'64 hex-символа, с 0x или без',
   'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Сборка для CUDA 12', ', ':', ',
@@ -277,6 +277,7 @@ function render() {
   ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
     icon('pool'),el('span',{},poolName(p)),
+    ...(p.rec ? [el('span',{className:'rec'},tr('推荐','Recommended'))] : []),  // 推荐矿池:有 PF 矿池的币种推荐 PF,TRAI 推荐 InnovPool,PROX 推荐 InnovLab
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
   ],key => st.pool = key);
   $('poolSite').href = r.p.web;

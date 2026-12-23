@@ -10,7 +10,7 @@ Tenrai 只用显卡挖，支持 GeForce、CMP 和工作站显卡。每张卡的�
 
 | 矿池 | 软件抽水 | `--address` 填 | 链接 |
 | --- | ---: | --- | --- |
-| [InnovPool](#innovpool) | 1% | TRAI 收款地址 | [官网](https://trai.innovpool.com/) |
+| [InnovPool](#innovpool) · **推荐** | 1% | TRAI 收款地址 | [官网](https://trai.innovpool.com/) |
 | [Suprnova](#suprnova) | 1% | TRAI 收款地址 | [官网](https://trai.suprnova.cc/) |
 | [AriaPool](#ariapool) | 1% | TRAI 收款地址 | [官网](https://pool.ariabrain.com/trai.html) |
 | [Tenrai Pool](#tenrai-pool) | 1% | TRAI 收款地址 | [官网](https://pool.tenrai-technologies.org/) |

@@ -10,7 +10,7 @@ You can pass several `--proxy` options: the first is the main address and the re
 
 | Pool | Miner fee | `--address` | Links |
 | --- | ---: | --- | --- |
-| [InnovPool](#innovpool) | 1% | TRAI payout address | [Website](https://trai.innovpool.com/) |
+| [InnovPool](#innovpool) · **Recommended** | 1% | TRAI payout address | [Website](https://trai.innovpool.com/) |
 | [Suprnova](#suprnova) | 1% | TRAI payout address | [Website](https://trai.suprnova.cc/) |
 | [AriaPool](#ariapool) | 1% | TRAI payout address | [Website](https://pool.ariabrain.com/trai.html) |
 | [Tenrai Pool](#tenrai-pool) | 1% | TRAI payout address | [Website](https://pool.tenrai-technologies.org/) |

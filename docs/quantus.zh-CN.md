@@ -8,7 +8,7 @@
 
 | 矿池 | 软件抽水 | `--address` 填 | 链接 |
 | --- | ---: | --- | --- |
-| [PF Pool](#pf-pool) | **0%** | QTC 收款地址 | [官网](https://pearlfortune.org/quantus) · [手续费与结算](./pool.zh-CN.md#矿池手续费qtc) |
+| [PF Pool](#pf-pool) · **推荐** | **0%** | QTC 收款地址 | [官网](https://pearlfortune.org/quantus) · [手续费与结算](./pool.zh-CN.md#矿池手续费qtc) |
 | [Kryptex](#kryptex) | 2% | QTC 收款地址 | [官网](https://pool.kryptex.com/qtc) |
 | [LuckyPool](#luckypool) | 2% | QTC 收款地址 | [官网](https://quantus.luckypool.io/) |
 | [HeroMiners](#herominers) | 2% | QTC 收款地址 | [官网](https://quantus.herominers.com/) |

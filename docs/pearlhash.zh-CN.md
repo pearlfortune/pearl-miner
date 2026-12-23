@@ -8,7 +8,7 @@
 
 | 矿池 | 软件抽水 | `--address` 填 | 链接 |
 | --- | ---: | --- | --- |
-| [PF Pool](#pf-pool) | **0%** | PRL 收款地址 | [官网](https://pearlfortune.org/) · [手续费与结算](./pool.zh-CN.md#矿池手续费prl) |
+| [PF Pool](#pf-pool) · **推荐** | **0%** | PRL 收款地址 | [官网](https://pearlfortune.org/) · [手续费与结算](./pool.zh-CN.md#矿池手续费prl) |
 | [Kryptex](#kryptex) | 1% | PRL 收款地址 | [官网](https://pool.kryptex.com/prl) |
 | [Peryn](#peryn) | 1% | PRL 收款地址 | [官网](https://peryn.ai/) |
 | [F2Pool](#f2pool) | 1% | F2Pool 账号名 | [官网](https://www.f2pool.com/coin/pearl) |

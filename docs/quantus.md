@@ -8,7 +8,7 @@ You can pass several `--proxy` options: the first is the main address and the re
 
 | Pool | Miner fee | `--address` | Links |
 | --- | ---: | --- | --- |
-| [PF Pool](#pf-pool) | **0%** | QTC payout address | [Website](https://pearlfortune.org/quantus) · [Pool fees and payouts](./pool.md#pool-fees-qtc) |
+| [PF Pool](#pf-pool) · **Recommended** | **0%** | QTC payout address | [Website](https://pearlfortune.org/quantus) · [Pool fees and payouts](./pool.md#pool-fees-qtc) |
 | [Kryptex](#kryptex) | 2% | QTC payout address | [Website](https://pool.kryptex.com/qtc) |
 | [LuckyPool](#luckypool) | 2% | QTC payout address | [Website](https://quantus.luckypool.io/) |
 | [HeroMiners](#herominers) | 2% | QTC payout address | [Website](https://quantus.herominers.com/) |
