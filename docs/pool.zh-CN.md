@@ -17,23 +17,20 @@ PRL 的 443 端口支持 SSL，不需要密码。不过请按各示例的写法�
 
 ## 矿池手续费（PRL）
 
-| 结算方式 | 手续费 | 怎么算 |
-| --- | --- | --- |
-| **PPS**（默认） | **4%** | 按提交的算力固定单价结算，收入稳定 |
-| **PPLNS** | **2%** | 按份额分配矿池实际挖到的区块，收入随运气波动 |
+在 [PRL 矿池概览](https://pearlfortune.org/pearl/) 的矿池占比卡片查看当前 PPS 和 PPLNS 费率。使用 PF Miner 连接 PF 矿池可免软件开发者费，矿池手续费仍按所选结算方式收取。
 
-最低支付 **1 PRL**。最新费率以[矿池网站](https://pearlfortune.org/pearl/)为准。
+| 结算方式 | 收益计算 |
+| --- | --- |
+| **PPS**（默认） | 按有效份额的固定单价结算 |
+| **PPLNS** | 按份额分配矿池实际挖到的区块奖励，收益随出块情况波动 |
 
-要切换结算方式，请到 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员。
+最低支付 **1 PRL**。如需切换结算方式，请到 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员。
 
 ## 矿池手续费（QTC）
 
-| 结算方式 | 手续费 |
-| --- | ---: |
-| FPPS（默认） | 5% |
-| PPLNS | 2% |
+在 [QTC 矿池概览](https://pearlfortune.org/quantus/) 的矿池占比卡片查看当前 FPPS 和 PPLNS 费率。默认使用 **FPPS**，如需切换至 **PPLNS**，请到 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员。
 
-每小时支付一次，最低支付 **0.1 QTC**。最新费率以[矿池官网](https://pearlfortune.org/)为准。切换结算方式请联系 [Discord](https://discord.gg/s6Hpcer4rK) 管理员。
+每小时支付一次，最低支付 **0.1 QTC**。
 
 ## 连不上 PF 矿池时
 
