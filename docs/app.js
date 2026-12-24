@@ -137,7 +137,7 @@ const RU = {
   'Address starting with trai1':'Адрес с префиксом trai1', 'TRAI addresses start with trai1.':'Адрес TRAI начинается с trai1.',
   'Invalid TRAI checksum or length. Check the address.':'Неверная контрольная сумма или длина адреса TRAI. Проверьте адрес.',
   'Hong Kong 1':'Гонконг 1', 'Europe 1':'Европа 1', 'Hong Kong 2':'Гонконг 2', 'Europe 2':'Европа 2', 'USA 1':'США 1', 'USA 2':'США 2',
-  '0% fee on PF Pool':'Комиссия майнера на PF Pool — 0%', 'Use this or HiveOS OC, not both':'Разгон здесь или в HiveOS',
+  'No miner fee on PF Pool':'Без комиссии майнера на PF Pool', 'Use this or HiveOS OC, not both':'Разгон здесь или в HiveOS',
   'Choose a pool':'Выберите пул', 'Choose your system':'Выберите систему', 'Enter your address':'Введите адрес', 'Copy and run':'Скопируйте и запустите',
   'RTX 20–50 series':'RTX 20–50', 'Download PF Miner':'Скачать PF Miner', 'Docs':'Документация', 'Start mining':'Начать майнинг',
   'Coin':'Монета', 'Pool':'Пул', 'Pool addresses':'Адреса пула',
@@ -160,7 +160,7 @@ const RU = {
   'Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.':'Чтобы добавить резервные пулы, укажите --proxy несколько раз. Если связи нет 60 секунд, майнер переходит на резервный пул и возвращается на основной, когда тот снова доступен.',
   'Live dashboard':'Панель в терминале',
   'Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.':'Хешрейт, температура и шары по каждой карте прямо в терминале. Обновление каждые 2 секунды.',
-  'Fee ':'Комиссия майнера ', 'Recommended':'Рекомендуем', 'Global':'Весь мир', 'Japan':'Япония', 'Auto':'Авто', 'Europe':'Европа', 'Germany':'Германия', 'Finland':'Финляндия', 'France':'Франция', 'Poland':'Польша', 'Turkey':'Турция', 'Russia':'Россия', 'UAE':'ОАЭ', 'USA':'США', 'US East':'США, восток', 'US West':'США, запад', 'Canada':'Канада', 'Brazil':'Бразилия', 'Hong Kong':'Гонконг', 'Singapore':'Сингапур', 'Indonesia':'Индонезия', 'India':'Индия', 'Australia':'Австралия', 'Asia':'Азия',
+  'Miner fee ':'Комиссия майнера ', 'No miner fee':'Без комиссии майнера', 'Pool fees are separate. See the pool website.':'Комиссия пула взимается отдельно. Её размер указан на сайте пула.', 'Recommended':'Рекомендуем', 'Global':'Весь мир', 'Japan':'Япония', 'Auto':'Авто', 'Europe':'Европа', 'Germany':'Германия', 'Finland':'Финляндия', 'France':'Франция', 'Poland':'Польша', 'Turkey':'Турция', 'Russia':'Россия', 'UAE':'ОАЭ', 'USA':'США', 'US East':'США, восток', 'US West':'США, запад', 'Canada':'Канада', 'Brazil':'Бразилия', 'Hong Kong':'Гонконг', 'Singapore':'Сингапур', 'Indonesia':'Индонезия', 'India':'Индия', 'Australia':'Австралия', 'Asia':'Азия',
   'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес с префиксом prl1',
   'Address starting with qz':'Адрес с префиксом qz', '64 hex digits, optional 0x prefix':'64 hex-символа, с 0x или без',
   'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Сборка для CUDA 12', ', ':', ',
@@ -182,7 +182,7 @@ const tr = (zh, english, ru) => LANG === 'zh' ? zh : LANG !== 'ru' ? english : r
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）、Tenrai（TRAI）和 Proxima（PROX）。','NVIDIA GPU miner for Pearl (PRL), Quantus (QTC), Tenrai (TRAI) and Proxima (PROX).'],
-  factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], hiveOc:['与 HiveOS 自带超频二选一','Use this or HiveOS OC, not both'], step1:['选择矿池','Choose a pool'], step2:['选择系统','Choose your system'], step3:['填写收款地址','Enter your address'], step4:['复制命令运行','Copy and run'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
+  factFee:['PF 矿池免软件抽水','No miner fee on PF Pool'], hiveOc:['与 HiveOS 自带超频二选一','Use this or HiveOS OC, not both'], step1:['选择矿池','Choose a pool'], step2:['选择系统','Choose your system'], step3:['填写收款地址','Enter your address'], step4:['复制命令运行','Copy and run'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
@@ -191,7 +191,8 @@ const strings = {
   gpu:['支持的显卡','Supported GPUs'], hardware:['NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。','NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.'],
   driver:['RTX 50 系需要 575 或更新的驱动。','RTX 50 series cards require driver 575 or later.'],
   algorithm:['算法','Algorithm'], pf:['PF 矿池','PF Pool'], others:['其他矿池','Other pools'], na:['不支持','N/A'],
-  fees:['表中为软件抽水，矿池手续费另计。','Miner fees only. Pool fees are separate.']
+  fees:['表中为软件抽水，矿池手续费另计。','Miner fees only. Pool fees are separate.'],
+  poolFeeHint:['矿池手续费另计，以矿池网站为准。','Pool fees are separate. See the pool website.']
 };
 const icon = name => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -278,7 +279,7 @@ function render() {
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
     icon('pool'),el('span',{},poolName(p)),
     ...(p.rec ? [el('span',{className:'rec'},tr('推荐','Recommended'))] : []),  // 推荐矿池:有 PF 矿池的币种推荐 PF,TRAI、PROX 推荐 InnovPool
-    el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
+    el('span',{className:'fee' + (p.fee ? ' paid' : '')},(p.fee ? tr('软件抽水 ','Miner fee ') + p.fee + '%' : tr('免软件抽水','No miner fee')))
   ],key => st.pool = key);
   $('poolSite').href = r.p.web;
   $('poolSite').textContent = r.p.web.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';

@@ -306,6 +306,7 @@ footer .logo svg {width:34px;height:21px}
 #servers .host {font:13px/1.4 var(--mono);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #servers .area {margin-left:auto;flex:none;white-space:nowrap;font-size:14px;color:var(--faint);font-weight:400;text-align:right}
 .srvHint {margin:6px 0 0;font-size:14px;font-weight:400;color:var(--faint);line-height:1.6}
+.srvHint.poolFee {margin-top:-6px}
 @media(max-width:700px) {
   /* 窄屏：区域名放到地址下面一行，地址不截断 */
   #servers button {display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:0;padding-block:6px}
