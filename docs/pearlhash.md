@@ -8,7 +8,7 @@ You can pass several `--proxy` options: the first is the main address and the re
 
 | Pool | Miner fee | `--address` | Links |
 | --- | ---: | --- | --- |
-| [PF Pool](#pf-pool) · **Recommended** | **0%** | PRL payout address | [Website](https://pearlfortune.org/) · [Pool fees and payouts](./pool.md#pool-fees-prl) |
+| [PF Pool](#pf-pool) · **Recommended** | **0%** | PRL payout address | [Website](https://pearlfortune.org/pearl/) · [Pool fees and payouts](./pool.md#pool-fees-prl) |
 | [Kryptex](#kryptex) | 1% | PRL payout address | [Website](https://pool.kryptex.com/prl) |
 | [Peryn](#peryn) | 1% | PRL payout address | [Website](https://peryn.ai/) |
 | [F2Pool](#f2pool) | 1% | F2Pool account name | [Website](https://www.f2pool.com/coin/pearl) |

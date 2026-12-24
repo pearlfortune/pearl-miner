@@ -17,23 +17,20 @@ The PRL endpoint on port 443 supports SSL, and no password is needed. Still, use
 
 ## Pool fees (PRL)
 
-| Payout mode | Pool fee | How it pays |
-| --- | --- | --- |
-| **PPS** (default) | **4%** | Paid at a fixed rate for the hashrate you submit. Income is steady |
-| **PPLNS** | **2%** | A share of the blocks the pool finds. Income varies with luck |
+Check the Pool Share card on the [PRL pool overview](https://pearlfortune.org/pearl/) for current PPS and PPLNS rates. PF Miner waives its software fee on PF Pool. The pool still charges a fee for the selected payout mode.
 
-The minimum payout is **1 PRL**. Current fees are shown on the [pool website](https://pearlfortune.org/pearl/).
+| Payout mode | How it pays |
+| --- | --- |
+| **PPS** (default) | A fixed rate per accepted share |
+| **PPLNS** | A share of the blocks the pool finds. Income varies with block luck |
 
-To switch modes, contact an admin in [Discord](https://discord.gg/s6Hpcer4rK).
+The minimum payout is **1 PRL**. To switch modes, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
 
 ## Pool fees (QTC)
 
-| Payout mode | Pool fee |
-| --- | ---: |
-| FPPS (default) | 5% |
-| PPLNS | 2% |
+Check the Pool Share card on the [QTC pool overview](https://pearlfortune.org/quantus/) for current FPPS and PPLNS rates. The default is **FPPS**. To switch to **PPLNS**, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
 
-Payouts run hourly with a **0.1 QTC** minimum. Check the [pool website](https://pearlfortune.org/) for current fees. To change payout modes, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
+Payouts run hourly with a **0.1 QTC** minimum.
 
 ## If PF Pool cannot be reached
 
