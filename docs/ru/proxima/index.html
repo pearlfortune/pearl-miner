@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Майнер Proxima (PROX) для видеокарт NVIDIA — PF Miner</title>
+  <meta name="description" content="Майнинг Proxima (PROX) на видеокартах NVIDIA с PF Miner на пуле InnovPool. Команды для Linux и Docker с тремя резервными адресами пула.">
+  <link rel="canonical" href="https://miner.pearlfortune.org/ru/proxima/">
+  <link rel="alternate" hreflang="en" href="https://miner.pearlfortune.org/proxima/">
+  <link rel="alternate" hreflang="zh-CN" href="https://miner.pearlfortune.org/zh/proxima/">
+  <link rel="alternate" hreflang="ru" href="https://miner.pearlfortune.org/ru/proxima/">
+  <link rel="alternate" hreflang="x-default" href="https://miner.pearlfortune.org/proxima/">
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PF Miner">
+  <meta property="og:title" content="Майнер Proxima (PROX) для видеокарт NVIDIA — PF Miner">
+  <meta property="og:description" content="Майнинг Proxima (PROX) на видеокартах NVIDIA с PF Miner на пуле InnovPool. Команды для Linux и Docker с тремя резервными адресами пула.">
+  <meta property="og:url" content="https://miner.pearlfortune.org/ru/proxima/">
+  <meta property="og:image" content="https://miner.pearlfortune.org/assets/og-en.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PF Miner", "item": "https://miner.pearlfortune.org/ru/"}, {"@type": "ListItem", "position": 2, "name": "Proxima (PROX)", "item": "https://miner.pearlfortune.org/ru/proxima/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Майнинг Proxima (PROX) с PF Miner", "description": "Майнинг Proxima (PROX) на видеокартах NVIDIA с PF Miner на пуле InnovPool. Команды для Linux и Docker с тремя резервными адресами пула.", "inLanguage": "ru", "url": "https://miner.pearlfortune.org/ru/proxima/", "image": "https://miner.pearlfortune.org/assets/og-en.png", "about": {"@type": "SoftwareApplication", "name": "PF Miner", "url": "https://miner.pearlfortune.org/"}, "publisher": {"@type": "Organization", "name": "Pearl Fortune", "url": "https://pearlfortune.org/"}}</script>
+  <link rel="icon" href="../../assets/pf-logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css?v=rec1223">
+  <script defer src="../../copy.js?v=ver1221"></script>
+</head>
+<body id="top" class="docPage">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="116 154 920 574"><path fill="currentColor" transform="translate(0 864) scale(.1 -.1)" d="M3410 7003 c-19 -2 -107 -10 -195 -18 -206 -19 -247 -30 -445 -124 -91 -44 -205 -96 -255 -117 -134 -56 -195 -96 -266 -171 -35 -38 -127 -131 -205 -208 -275 -273 -323 -337 -383 -516 -45 -134 -68 -182 -128 -266 -97 -138 -147 -289 -178 -533 -9 -74 -34 -224 -56 -333 -44 -227 -59 -381 -62 -657 -2 -224 3 -265 73 -530 27 -102 56 -225 65 -275 68 -378 94 -462 182 -602 74 -119 104 -181 142 -293 19 -57 45 -113 66 -140 202 -262 221 -281 319 -315 108 -38 167 -67 285 -139 82 -50 164 -90 245 -120 67 -24 168 -63 223 -85 167 -67 231 -76 518 -76 297 0 328 5 487 81 99 47 135 59 233 75 134 23 197 44 283 97 177 107 312 230 312 284 0 59 -40 85 -220 141 -73 23 -139 51 -178 76 -91 59 -288 256 -399 398 -53 69 -112 135 -132 148 -86 57 -228 58 -396 5 -192 -61 -318 -47 -406 47 -65 68 -211 327 -264 468 -109 289 -162 753 -116 1006 12 64 28 187 36 275 42 433 52 456 390 850 169 198 194 222 249 249 67 32 200 55 361 62 152 7 205 -5 300 -63 33 -21 129 -79 213 -130 359 -218 476 -331 637 -614 68 -118 128 -207 229 -335 68 -86 104 -145 168 -275 45 -91 132 -257 193 -370 62 -113 140 -259 173 -326 34 -67 89 -159 123 -205 67 -92 90 -135 139 -251 39 -96 93 -179 164 -257 30 -32 87 -103 126 -158 90 -122 150 -185 266 -278 50 -40 124 -110 165 -156 201 -227 349 -366 511 -480 222 -156 297 -199 424 -242 60 -21 145 -58 188 -82 135 -77 141 -78 416 -83 317 -5 705 11 785 33 93 24 193 76 270 139 139 114 189 147 338 220 274 134 371 243 446 500 34 115 53 158 109 246 89 138 106 191 152 470 16 102 42 235 56 295 14 61 36 157 49 215 33 141 45 286 45 525 0 292 -9 353 -104 675 -21 69 -50 202 -66 295 -42 243 -69 320 -160 455 -55 81 -74 123 -110 240 -41 132 -60 169 -127 248 -59 70 -69 88 -118 204 -65 153 -106 191 -278 253 -171 62 -224 95 -447 280 -210 173 -352 206 -900 209 -286 1 -315 -5 -518 -105 -122 -61 -167 -77 -315 -114 -279 -70 -249 -53 -534 -302 -145 -126 -211 -198 -277 -300 -54 -84 -91 -117 -171 -154 -33 -15 -89 -47 -125 -71 -145 -99 -218 -91 -425 46 -99 66 -145 109 -381 349 -310 316 -325 328 -551 446 -92 49 -203 107 -245 130 -99 53 -198 77 -373 91 -77 5 -186 19 -243 30 -97 19 -287 25 -402 13z m3715 -938 c253 -60 388 -128 523 -262 153 -154 204 -173 451 -173 196 0 222 -9 322 -109 83 -84 123 -140 270 -372 196 -311 209 -354 229 -749 5 -113 17 -232 25 -265 32 -127 36 -191 20 -298 -9 -56 -27 -191 -41 -299 -38 -302 -70 -399 -180 -548 -138 -188 -248 -261 -413 -276 -97 -9 -159 6 -388 98 -220 87 -268 115 -423 240 -119 95 -122 99 -275 293 -211 268 -247 317 -282 395 -90 196 -115 237 -185 316 -85 94 -274 416 -353 599 -83 192 -152 317 -230 415 -205 258 -195 393 44 625 40 39 99 104 132 146 78 103 92 110 340 173 292 74 310 76 414 51z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1A11 11 0 0 0 8.5 22.43c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.13-2.95-.12-.28-.49-1.39.1-2.91 0 0 .93-.3 3.04 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.63.12 2.91a4.3 4.3 0 0 1 1.12 2.95c0 4.23-2.58 5.16-5.03 5.43.39.34.75 1.01.75 2.04v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 4.8Q7 3.7 9.4 3.3L10 4.6Q12 4.3 14 4.6L14.7 3.3Q17 3.7 19 4.8Q23 10 23 17.2Q20 19.6 16.4 20.5L15 18.3L17.2 17.1L16.6 16.7Q12 18.9 7.4 16.7L6.8 17.1L9 18.3L7.6 20.5Q4 19.6 1 17.2Q1 10 5 4.8M10.3 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0M17.7 12.5a2 2.4 0 1 0-4 0 2 2.4 0 1 0 4 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h4m5 0h9"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16Q3 16 3 14V5q0-2 2-2h9q2 0 2 1.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pool" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 16C3 13 8 9 7.4 6 7 1 10 0 12 0q5 0 5 6c0 5 5 7 3 11l2 3-5 3-2-1H9l-2 1-5-2zm5-6q-5 9 3 10t3-10l-3 1zm1-3-1 1 3 2 3-2-2-1zm1-2a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0m4 0a.9 1.4 0 1 0-1.8 0 .9 1.4 0 1 0 1.8 0"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5l8-1.1V11H2zm9.5-1.4L22 2v9H11.5zM2 12.5h8V20l-8-1.1zm9.5 0H22V22l-10.5-1.7z"/></symbol>
+    <symbol id="hive" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 0 10 5.8v5.5l-5-2.8V8l-5-3-5 3v.5l-5 2.8V5.8zM2 13l5-2.8V16l5 3 5-3v-5.8l5 2.8v5.2L12 24 2 18.2zM12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/></symbol>
+    <symbol id="docker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.5 12.5H15q3 0 4-1-1.6-2-.5-4 2 1 2.4 3 1-1 3 .2-.7 2.5-4 2.7Q17 21 9 21t-8.5-8.5M2 9h3v2.6H2zm4 0h3v2.6H6zm4 0h3v2.6h-3zm4 0h3v2.6h-3zM6 5.5h3v2.6H6zm4 0h3v2.6h-3zM10 2h3v2.6h-3z"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><svg><use href="#brand"/></svg>PF Miner</a>
+      <div class="external">
+        <a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#discord"/></svg><span>Discord</span></a>
+      </div>
+      <nav id="lang" aria-label="Language"><svg aria-hidden="true"><use href="#globe"/></svg><a href="../../proxima/" hreflang="en" lang="en" title="English">EN</a><a href="../../zh/proxima/" hreflang="zh-CN" lang="zh-CN" title="中文">中文</a><a href="../../ru/proxima/" hreflang="ru" lang="ru" title="Русский" aria-current="page">RU</a></nav>
+    </div>
+  </header>
+  <main class="wrap doc">
+    <nav class="crumbs" aria-label="Навигация"><a href="../">PF Miner</a><span aria-hidden="true">/</span><span>Proxima (PROX)</span></nav>
+    <h1>Майнинг Proxima (PROX) с PF Miner</h1>
+    <p class="lead">PF Miner майнит Proxima по алгоритму proxima на пуле InnovPool. Поддерживаются только Linux и Docker.</p>
+    <section><h2>Что понадобится</h2><ul><li>Видеокарта NVIDIA, система Linux или Docker.</li><li>ID аккаунта InnovPool: <code>0x</code> и 64 шестнадцатеричных символа.</li></ul></section><section><h2>Пулы</h2><ul><li><b>InnovPool</b> (рекомендуем): комиссия майнера 1%, ID аккаунта InnovPool, <a href="https://prox.innovpool.com/" target="_blank" rel="noopener">сайт</a></li></ul><p>Чтобы добавить резервные пулы, укажите <code>--proxy</code> несколько раз. Примерно через 60 секунд без связи майнер переходит на следующий пул и возвращается на основной, когда тот снова доступен.</p></section><section><h2>Linux</h2><p>Вместо <code>0xYOUR_ACCOUNT_ID</code> укажите ID своего аккаунта и выполните команду:</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
+tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
+
+"$(./pick-miner.sh)" \
+  --algorithm proxima \
+  --proxy fast-hk1.innovpool.com:19701 \
+  --proxy fast-hk2.innovpool.com:19701 \
+  --proxy hk.innovpool.com:19701 \
+  --address 0xYOUR_ACCOUNT_ID \
+  --worker "$(hostname)"</code></pre><p>На Tesla V100 замените <code>"$(./pick-miner.sh)"</code> на <code>./miner-cuda12</code>.</p><p>Чтобы майнер работал после закрытия терминала, запустите его в сессии <code>screen -S prox</code>. Подробнее в <a href="../linux/">руководстве по Linux</a>.</p></section><section><h2>Docker</h2><p>Сначала установите <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html" target="_blank" rel="noopener">NVIDIA Container Toolkit</a>, затем выполните:</p><pre dir="ltr" tabindex="0"><code>docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.10 \
+  --algorithm proxima \
+  --proxy fast-hk1.innovpool.com:19701 \
+  --proxy fast-hk2.innovpool.com:19701 \
+  --proxy hk.innovpool.com:19701 \
+  --address 0xYOUR_ACCOUNT_ID \
+  --worker "$(hostname)"</code></pre></section><section><h2>Разгон (необязательно)</h2><p>Для PROX параметры разгона не поддерживаются. Уберите их из команды.</p></section><section><h2>Проверка работы</h2><p><code>accepted=true</code> в логе означает, что пул принял шару. <code>DEVFEE</code> показывает текущую комиссию майнера. Введите ID аккаунта на <a href="https://prox.innovpool.com/" target="_blank" rel="noopener">prox.innovpool.com</a>, чтобы увидеть хешрейт и доход.</p></section>
+    <nav class="docNav" aria-label="Другие руководства"><a href="../linux/">Linux</a><a href="../windows/">Windows</a><a href="../hiveos/">HiveOS</a><a href="../docker/">Docker</a><a href="../quantus/">Quantus</a><a href="../tenrai/">Tenrai</a><a href="../proxima/" aria-current="page">Proxima</a></nav>
+  </main>
+  <footer class="wrap"><a href="../" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
+</body>
+</html>

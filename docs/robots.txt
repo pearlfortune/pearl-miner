@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miner.pearlfortune.org/sitemap.xml

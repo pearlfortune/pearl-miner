@@ -67,7 +67,7 @@
   --proxy jp.pearlfortune.org:443 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"</code></pre></section><section><h2>查看日志</h2><pre dir="ltr" tabindex="0"><code>docker logs -f pearl-miner</code></pre><p>日志出现 <code>accepted=true</code> 就是矿池已收下份额。到 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入你的地址，查看算力和收益。日志里的 <code>DEVFEE</code> 显示当前软件抽水，在 PF 矿池为 0。</p></section><section><h2>备用矿池</h2><p>命令里重复添加 <code>--proxy</code> 就是备用矿池。主矿池断开约 60 秒后切换到下一个，恢复后切回。</p></section><section><h2>遇到问题</h2><ul><li>容器起不来时，先在主机上运行 <code>nvidia-smi</code> 检查驱动，再确认 NVIDIA Container Toolkit 已安装。</li><li>杀毒软件报警时，请核对下载来源，只从 <a href="https://github.com/pearlfortune/pearl-miner/releases" target="_blank" rel="noopener">GitHub Releases</a> 或 <a href="https://hub.docker.com/r/pearlfortune/pearl-miner" target="_blank" rel="noopener">Docker Hub</a> 获取 PF Miner。</li></ul></section>
-    <nav class="docNav" aria-label="更多教程"><a href="../linux/">Linux</a><a href="../windows/">Windows</a><a href="../hiveos/">HiveOS</a><a href="../docker/" aria-current="page">Docker</a></nav>
+    <nav class="docNav" aria-label="更多教程"><a href="../linux/">Linux</a><a href="../windows/">Windows</a><a href="../hiveos/">HiveOS</a><a href="../docker/" aria-current="page">Docker</a><a href="../quantus/">Quantus</a><a href="../tenrai/">Tenrai</a><a href="../proxima/">Proxima</a></nav>
   </main>
   <footer class="wrap"><a href="../" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
 </body>
