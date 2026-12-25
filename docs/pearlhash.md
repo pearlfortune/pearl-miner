@@ -23,8 +23,8 @@ You can pass several `--proxy` options: the first is the main address and the re
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy global.pearlfortune.org:443 \
   --proxy jp.pearlfortune.org:443 \
@@ -34,7 +34,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --address YOUR_PRL_ADDRESS --worker rig01
@@ -59,7 +59,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
         "url": "global.pearlfortune.org:443",
         "miner": "pearlfortune",
         "template": "%WAL%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--proxy jp.pearlfortune.org:443"
       },
       "pool_geo": []
@@ -77,7 +77,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy global.pearlfortune.org:443 \
   --proxy jp.pearlfortune.org:443 \
   --address YOUR_PRL_ADDRESS \
@@ -94,8 +94,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy stratum+ssl://prl.kryptex.network:8048 \
   --address YOUR_PRL_ADDRESS \
@@ -104,7 +104,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDRESS --worker rig01
@@ -129,7 +129,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
         "url": "stratum+ssl://prl.kryptex.network:8048",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
@@ -147,7 +147,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy stratum+ssl://prl.kryptex.network:8048 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"
@@ -163,8 +163,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy stratum+ssl://pool.peryn.ai:3443 \
   --address YOUR_PRL_ADDRESS \
@@ -173,7 +173,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --worker rig01
@@ -198,7 +198,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
         "url": "stratum+ssl://pool.peryn.ai:3443",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
@@ -216,7 +216,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy stratum+ssl://pool.peryn.ai:3443 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"
@@ -232,8 +232,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy stratum+tcp://pearl.f2pool.com:5500 \
   --address YOUR_F2POOL_ACCOUNT \
@@ -242,7 +242,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCOUNT --worker rig01
@@ -267,7 +267,7 @@ Replace `YOUR_F2POOL_ACCOUNT` in the JSON with your account name. Keep `%WORKER_
         "url": "stratum+tcp://pearl.f2pool.com:5500",
         "miner": "pearlfortune",
         "template": "YOUR_F2POOL_ACCOUNT.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
@@ -285,7 +285,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy stratum+tcp://pearl.f2pool.com:5500 \
   --address YOUR_F2POOL_ACCOUNT \
   --worker "$(hostname)"
@@ -303,8 +303,8 @@ Other regions: `stratum+tcp://fi.pearl.herominers.com:1200` Finland · `stratum+
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy stratum+tcp://de.pearl.herominers.com:1200 \
   --address YOUR_PRL_ADDRESS \
@@ -313,7 +313,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy stratum+tcp://de.pearl.herominers.com:1200 --address YOUR_PRL_ADDRESS --worker rig01
@@ -338,7 +338,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
         "url": "stratum+tcp://de.pearl.herominers.com:1200",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
@@ -356,7 +356,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy stratum+tcp://de.pearl.herominers.com:1200 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"
@@ -374,8 +374,8 @@ Other regions: `stratum+tcp://pearl-pl.luckypool.io:3360` Poland · `stratum+tcp
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --proxy stratum+tcp://pearl-eu1.luckypool.io:3360 \
   --address YOUR_PRL_ADDRESS \
@@ -384,7 +384,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --proxy stratum+tcp://pearl-eu1.luckypool.io:3360 --address YOUR_PRL_ADDRESS --worker rig01
@@ -409,7 +409,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
         "url": "stratum+tcp://pearl-eu1.luckypool.io:3360",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
@@ -427,7 +427,7 @@ docker run -d \
   --name pearl-miner \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --proxy stratum+tcp://pearl-eu1.luckypool.io:3360 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"

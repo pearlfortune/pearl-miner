@@ -2,7 +2,7 @@
 // 写死的版本只作兜底，页面打开后从 GitHub 取最新正式版替换
 let V, REL, TGZ, ZIP;
 const setVersion = v => { V = v; REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`; TGZ = `pearlfortune-v${V}.tar.gz`; ZIP = `miner-windows-v${V}.zip`; };
-setVersion('2.4.10');
+setVersion('2.4.11');
 // 多区域矿池:前缀 + 区域 + 后缀展开成地址,区域名查 AREA;'.' 表示不带区域(矿池按位置分配)
 const AREA = { '.': ['自动', 'Auto'], eu: ['欧洲', 'Europe'], eu1: ['欧洲', 'Europe'], de: ['德国', 'Germany'], fi: ['芬兰', 'Finland'], fr: ['法国', 'France'], pl: ['波兰', 'Poland'],
   tr: ['土耳其', 'Turkey'], ru: ['俄罗斯', 'Russia'], ae: ['阿联酋', 'UAE'], us: ['美国', 'USA'], 'us-east': ['美国东部', 'US East'], 'us-west': ['美国西部', 'US West'], ca: ['加拿大', 'Canada'],

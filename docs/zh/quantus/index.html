@@ -61,14 +61,14 @@
     <nav class="crumbs" aria-label="当前位置"><a href="../">PF Miner</a><span aria-hidden="true">/</span><span>Quantus（QTC）</span></nav>
     <h1>用 PF Miner 挖 Quantus（QTC）</h1>
     <p class="lead">PF Miner 用 quantus 算法挖 Quantus。下面的命令连接 PF 矿池，软件不抽水。</p>
-    <section><h2>准备</h2><ul><li>NVIDIA RTX 20 至 50 系、GTX 16 / 10 系、CMP、Tesla V100 及更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。</li><li>一个 QTC 收款地址（<code>qz</code> 开头），不能用 PRL 地址。F2Pool 填 F2Pool 账户名。</li></ul></section><section><h2>矿池</h2><ul><li><b>PF Pool</b>（推荐）：软件抽水 0%，填 QTC 收款地址，<a href="https://pearlfortune.org/quantus/" target="_blank" rel="noopener">官网</a></li><li><b>Kryptex</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://pool.kryptex.com/qtc" target="_blank" rel="noopener">官网</a></li><li><b>LuckyPool</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://quantus.luckypool.io/" target="_blank" rel="noopener">官网</a></li><li><b>HeroMiners</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://quantus.herominers.com/" target="_blank" rel="noopener">官网</a></li><li><b>2Miners</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://2miners.com/qtc-mining-pool" target="_blank" rel="noopener">官网</a></li><li><b>F2Pool</b>：软件抽水 2%，填 F2Pool 账户名，<a href="https://www.f2pool.com/coin/quantus" target="_blank" rel="noopener">官网</a></li></ul><p>命令里重复添加 <code>--proxy</code> 就是备用矿池。主矿池断开约 60 秒后切换到下一个，恢复后切回。其他矿池、区域和 HiveOS 飞行表，用<a href="../#start">命令生成器</a>生成。</p></section><section><h2>Linux</h2><p>把 <code>YOUR_QTC_ADDRESS</code> 换成你的地址后运行：</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
+    <section><h2>准备</h2><ul><li>NVIDIA RTX 20 至 50 系、GTX 16 / 10 系、CMP、Tesla V100 及更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。</li><li>一个 QTC 收款地址（<code>qz</code> 开头），不能用 PRL 地址。F2Pool 填 F2Pool 账户名。</li></ul></section><section><h2>矿池</h2><ul><li><b>PF Pool</b>（推荐）：软件抽水 0%，填 QTC 收款地址，<a href="https://pearlfortune.org/quantus/" target="_blank" rel="noopener">官网</a></li><li><b>Kryptex</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://pool.kryptex.com/qtc" target="_blank" rel="noopener">官网</a></li><li><b>LuckyPool</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://quantus.luckypool.io/" target="_blank" rel="noopener">官网</a></li><li><b>HeroMiners</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://quantus.herominers.com/" target="_blank" rel="noopener">官网</a></li><li><b>2Miners</b>：软件抽水 2%，填 QTC 收款地址，<a href="https://2miners.com/qtc-mining-pool" target="_blank" rel="noopener">官网</a></li><li><b>F2Pool</b>：软件抽水 2%，填 F2Pool 账户名，<a href="https://www.f2pool.com/coin/quantus" target="_blank" rel="noopener">官网</a></li></ul><p>命令里重复添加 <code>--proxy</code> 就是备用矿池。主矿池断开约 60 秒后切换到下一个，恢复后切回。其他矿池、区域和 HiveOS 飞行表，用<a href="../#start">命令生成器</a>生成。</p></section><section><h2>Linux</h2><p>把 <code>YOUR_QTC_ADDRESS</code> 换成你的地址后运行：</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz &amp;&amp; cd pearlfortune
 
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy quantus.pearlfortune.org:7000 \
   --address YOUR_QTC_ADDRESS \
-  --worker "$(hostname)"</code></pre><p>RTX 20、GTX 16 / 10、CMP、Tesla V100 / H100 请把 <code>"$(./pick-miner.sh)"</code> 换成 <code>./miner-cuda12</code>。</p><p>关掉终端挖矿就会停。要一直运行，先开 <code>screen -S qtc</code> 再在里面启动，详见 <a href="../linux/">Linux 教程</a>。</p></section><section><h2>Windows</h2><p>解压 <a href="https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip" target="_blank" rel="noopener">Windows 压缩包</a>，在该文件夹打开命令提示符，运行：</p><pre dir="ltr" tabindex="0"><code>miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01</code></pre></section><section><h2>HiveOS</h2><p>在 HiveOS 添加一个 QTC 钱包，导入下面的飞行表，选择这个钱包后应用到矿机。模板里保留 <code>%WAL%</code>。</p><pre dir="ltr" tabindex="0"><code>{
+  --worker "$(hostname)"</code></pre><p>RTX 20、GTX 16 / 10、CMP、Tesla V100 / H100 请把 <code>"$(./pick-miner.sh)"</code> 换成 <code>./miner-cuda12</code>。</p><p>关掉终端挖矿就会停。要一直运行，先开 <code>screen -S qtc</code> 再在里面启动，详见 <a href="../linux/">Linux 教程</a>。</p></section><section><h2>Windows</h2><p>解压 <a href="https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip" target="_blank" rel="noopener">Windows 压缩包</a>，在该文件夹打开命令提示符，运行：</p><pre dir="ltr" tabindex="0"><code>miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01</code></pre></section><section><h2>HiveOS</h2><p>在 HiveOS 添加一个 QTC 钱包，导入下面的飞行表，选择这个钱包后应用到矿机。模板里保留 <code>%WAL%</code>。</p><pre dir="ltr" tabindex="0"><code>{
   "name": "PF_QTC",
   "isFavorite": false,
   "items": [
@@ -82,7 +82,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
         "url": "quantus.pearlfortune.org:7000",
         "miner": "pearlfortune",
         "template": "%WAL%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -92,7 +92,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy quantus.pearlfortune.org:7000 \
   --address YOUR_QTC_ADDRESS \

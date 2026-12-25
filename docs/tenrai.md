@@ -25,8 +25,8 @@ Other regions: `stratum+tls://fast-hk2.innovpool.com:24243` Hong Kong 2 · `stra
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm tenrai \
   --proxy stratum+tls://fast-hk1.innovpool.com:24243 \
@@ -36,7 +36,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --algorithm tenrai --proxy stratum+tls://fast-hk1.innovpool.com:24243 --address YOUR_TRAI_ADDRESS --worker rig01
@@ -61,7 +61,7 @@ Import the flight sheet, select your TRAI wallet and apply it to the rig. Keep `
         "url": "stratum+tls://fast-hk1.innovpool.com:24243",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm tenrai"
       },
       "pool_geo": []
@@ -79,7 +79,7 @@ docker run -d \
   --name pearl-miner-trai \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm tenrai \
   --proxy stratum+tls://fast-hk1.innovpool.com:24243 \
   --address YOUR_TRAI_ADDRESS \
@@ -96,8 +96,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm tenrai \
   --proxy stratum+tls://trai.suprnova.cc:8686 \
@@ -107,7 +107,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --algorithm tenrai --proxy stratum+tls://trai.suprnova.cc:8686 --address YOUR_TRAI_ADDRESS --worker rig01
@@ -132,7 +132,7 @@ Import the flight sheet, select your TRAI wallet and apply it to the rig. Keep `
         "url": "stratum+tls://trai.suprnova.cc:8686",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm tenrai"
       },
       "pool_geo": []
@@ -150,7 +150,7 @@ docker run -d \
   --name pearl-miner-trai \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm tenrai \
   --proxy stratum+tls://trai.suprnova.cc:8686 \
   --address YOUR_TRAI_ADDRESS \
@@ -169,8 +169,8 @@ Other regions: `stratum+tls://hk.trai.ariabrain.com:28741` Hong Kong · `stratum
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm tenrai \
   --proxy stratum+tls://trai.ariabrain.com:28741 \
@@ -180,7 +180,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --algorithm tenrai --proxy stratum+tls://trai.ariabrain.com:28741 --address YOUR_TRAI_ADDRESS --worker rig01
@@ -205,7 +205,7 @@ Import the flight sheet, select your TRAI wallet and apply it to the rig. Keep `
         "url": "stratum+tls://trai.ariabrain.com:28741",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm tenrai"
       },
       "pool_geo": []
@@ -223,7 +223,7 @@ docker run -d \
   --name pearl-miner-trai \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm tenrai \
   --proxy stratum+tls://trai.ariabrain.com:28741 \
   --address YOUR_TRAI_ADDRESS \
@@ -240,8 +240,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm tenrai \
   --proxy stratum+tls://pool.tenrai-technologies.org:28741 \
@@ -251,7 +251,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
+Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
 ```bat
 miner.exe --algorithm tenrai --proxy stratum+tls://pool.tenrai-technologies.org:28741 --address YOUR_TRAI_ADDRESS --worker rig01
@@ -276,7 +276,7 @@ Import the flight sheet, select your TRAI wallet and apply it to the rig. Keep `
         "url": "stratum+tls://pool.tenrai-technologies.org:28741",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm tenrai"
       },
       "pool_geo": []
@@ -294,7 +294,7 @@ docker run -d \
   --name pearl-miner-trai \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm tenrai \
   --proxy stratum+tls://pool.tenrai-technologies.org:28741 \
   --address YOUR_TRAI_ADDRESS \

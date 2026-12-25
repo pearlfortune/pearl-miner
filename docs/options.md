@@ -2,7 +2,7 @@
 
 [English](./options.md) | [简体中文](./options.zh-CN.md)　·　[Home](../README.md)
 
-These options apply to v2.4.10. Run `--help` to see the full list for your version. `TIME` can be written as `30`, `500ms` or `5m`; a plain number means seconds.
+These options apply to v2.4.11. Run `--help` to see the full list for your version. `TIME` can be written as `30`, `500ms` or `5m`; a plain number means seconds.
 
 ## Mining
 

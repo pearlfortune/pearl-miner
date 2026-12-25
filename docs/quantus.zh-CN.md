@@ -23,8 +23,8 @@
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy quantus.pearlfortune.org:7000 \
@@ -34,7 +34,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01
@@ -59,7 +59,7 @@ miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YO
         "url": "quantus.pearlfortune.org:7000",
         "miner": "pearlfortune",
         "template": "%WAL%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -77,7 +77,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy quantus.pearlfortune.org:7000 \
   --address YOUR_QTC_ADDRESS \
@@ -96,8 +96,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy qtc.kryptex.network:8049 \
@@ -107,7 +107,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy qtc.kryptex.network:8049 --address YOUR_QTC_ADDRESS --worker rig01
@@ -132,7 +132,7 @@ miner.exe --algorithm quantus --proxy qtc.kryptex.network:8049 --address YOUR_QT
         "url": "qtc.kryptex.network:8049",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -150,7 +150,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy qtc.kryptex.network:8049 \
   --address YOUR_QTC_ADDRESS \
@@ -169,8 +169,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy eu.lproute.com:5660 \
@@ -180,7 +180,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy eu.lproute.com:5660 --address YOUR_QTC_ADDRESS --worker rig01
@@ -205,7 +205,7 @@ miner.exe --algorithm quantus --proxy eu.lproute.com:5660 --address YOUR_QTC_ADD
         "url": "eu.lproute.com:5660",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -223,7 +223,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy eu.lproute.com:5660 \
   --address YOUR_QTC_ADDRESS \
@@ -242,8 +242,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy stratum+tcp://de.quantus.herominers.com:1155 \
@@ -253,7 +253,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy stratum+tcp://de.quantus.herominers.com:1155 --address YOUR_QTC_ADDRESS --worker rig01
@@ -278,7 +278,7 @@ miner.exe --algorithm quantus --proxy stratum+tcp://de.quantus.herominers.com:11
         "url": "stratum+tcp://de.quantus.herominers.com:1155",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -296,7 +296,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy stratum+tcp://de.quantus.herominers.com:1155 \
   --address YOUR_QTC_ADDRESS \
@@ -315,8 +315,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy stratum+tcp://qtc.2miners.com:3636 \
@@ -326,7 +326,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy stratum+tcp://qtc.2miners.com:3636 --address YOUR_QTC_ADDRESS --worker rig01
@@ -351,7 +351,7 @@ miner.exe --algorithm quantus --proxy stratum+tcp://qtc.2miners.com:3636 --addre
         "url": "stratum+tcp://qtc.2miners.com:3636",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -369,7 +369,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy stratum+tcp://qtc.2miners.com:3636 \
   --address YOUR_QTC_ADDRESS \
@@ -386,8 +386,8 @@ docker run -d \
 **Linux**
 
 ```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz && cd pearlfortune
 "$(./pick-miner.sh)" \
   --algorithm quantus \
   --proxy stratum+tcp://qtc.f2pool.com:4500 \
@@ -397,7 +397,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz && cd pearlfortune
 
 **Windows**
 
-解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
 ```bat
 miner.exe --algorithm quantus --proxy stratum+tcp://qtc.f2pool.com:4500 --address YOUR_F2POOL_ACCOUNT --worker rig01
@@ -422,7 +422,7 @@ miner.exe --algorithm quantus --proxy stratum+tcp://qtc.f2pool.com:4500 --addres
         "url": "stratum+tcp://qtc.f2pool.com:4500",
         "miner": "pearlfortune",
         "template": "YOUR_F2POOL_ACCOUNT.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm quantus"
       },
       "pool_geo": []
@@ -440,7 +440,7 @@ docker run -d \
   --name pearl-miner-qtc \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm quantus \
   --proxy stratum+tcp://qtc.f2pool.com:4500 \
   --address YOUR_F2POOL_ACCOUNT \

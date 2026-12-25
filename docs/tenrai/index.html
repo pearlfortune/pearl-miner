@@ -61,14 +61,14 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">PF Miner</a><span aria-hidden="true">/</span><span>Tenrai (TRAI)</span></nav>
     <h1>Mine Tenrai (TRAI) with PF Miner</h1>
     <p class="lead">PF Miner mines Tenrai with the tenrai algorithm. The commands below use InnovPool. Pool addresses must use TLS (<code>stratum+tls://</code>).</p>
-    <section><h2>Requirements</h2><ul><li>An NVIDIA GeForce, CMP or workstation GPU. Each GPU holds a 2 GB dataset plus working buffers. Tesla V100 and TITAN V are supported; other data center GPUs (T4, A100, H100 and so on) are not.</li><li>A TRAI payout address (starts with <code>trai1</code>). Create one in the official <a href="https://wallet.tenrai-technologies.org/" target="_blank" rel="noopener">web wallet</a>.</li></ul></section><section><h2>Pools</h2><ul><li><b>InnovPool</b> (recommended): miner fee 1%, pays to your TRAI address, <a href="https://trai.innovpool.com/" target="_blank" rel="noopener">website</a></li><li><b>Suprnova</b>: miner fee 1%, pays to your TRAI address, <a href="https://trai.suprnova.cc/" target="_blank" rel="noopener">website</a></li><li><b>AriaPool</b>: miner fee 1%, pays to your TRAI address, <a href="https://pool.ariabrain.com/trai.html" target="_blank" rel="noopener">website</a></li><li><b>Tenrai Pool</b>: miner fee 1%, pays to your TRAI address, <a href="https://pool.tenrai-technologies.org/" target="_blank" rel="noopener">website</a></li></ul><p>Repeat <code>--proxy</code> to add backup pools. The miner switches after about 60 seconds offline and returns when the primary recovers. Other pools, regions and HiveOS flight sheets are in the <a href="../#start">command builder</a>.</p></section><section><h2>Linux</h2><p>Replace <code>YOUR_TRAI_ADDRESS</code> with your address and run:</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
+    <section><h2>Requirements</h2><ul><li>An NVIDIA GeForce, CMP or workstation GPU. Each GPU holds a 2 GB dataset plus working buffers. Tesla V100 and TITAN V are supported; other data center GPUs (T4, A100, H100 and so on) are not.</li><li>A TRAI payout address (starts with <code>trai1</code>). Create one in the official <a href="https://wallet.tenrai-technologies.org/" target="_blank" rel="noopener">web wallet</a>.</li></ul></section><section><h2>Pools</h2><ul><li><b>InnovPool</b> (recommended): miner fee 1%, pays to your TRAI address, <a href="https://trai.innovpool.com/" target="_blank" rel="noopener">website</a></li><li><b>Suprnova</b>: miner fee 1%, pays to your TRAI address, <a href="https://trai.suprnova.cc/" target="_blank" rel="noopener">website</a></li><li><b>AriaPool</b>: miner fee 1%, pays to your TRAI address, <a href="https://pool.ariabrain.com/trai.html" target="_blank" rel="noopener">website</a></li><li><b>Tenrai Pool</b>: miner fee 1%, pays to your TRAI address, <a href="https://pool.tenrai-technologies.org/" target="_blank" rel="noopener">website</a></li></ul><p>Repeat <code>--proxy</code> to add backup pools. The miner switches after about 60 seconds offline and returns when the primary recovers. Other pools, regions and HiveOS flight sheets are in the <a href="../#start">command builder</a>.</p></section><section><h2>Linux</h2><p>Replace <code>YOUR_TRAI_ADDRESS</code> with your address and run:</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz &amp;&amp; cd pearlfortune
 
 "$(./pick-miner.sh)" \
   --algorithm tenrai \
   --proxy stratum+tls://fast-hk1.innovpool.com:24243 \
   --address YOUR_TRAI_ADDRESS \
-  --worker "$(hostname)"</code></pre><p>On Tesla V100, TITAN V, replace <code>"$(./pick-miner.sh)"</code> with <code>./miner-cuda12</code>.</p><p>To keep it running after you close the terminal, start it inside <code>screen -S trai</code>. See the <a href="../linux/">Linux guide</a>.</p></section><section><h2>Windows</h2><p>Extract the <a href="https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/miner-windows-v2.4.10.zip" target="_blank" rel="noopener">Windows ZIP</a>, open Command Prompt in that folder and run:</p><pre dir="ltr" tabindex="0"><code>miner.exe --algorithm tenrai --proxy stratum+tls://fast-hk1.innovpool.com:24243 --address YOUR_TRAI_ADDRESS --worker rig01</code></pre></section><section><h2>HiveOS</h2><p>Add a TRAI wallet in HiveOS, import this flight sheet, select the wallet and apply it to your rig. Keep <code>%WAL%</code> in the template.</p><pre dir="ltr" tabindex="0"><code>{
+  --worker "$(hostname)"</code></pre><p>On Tesla V100, TITAN V, replace <code>"$(./pick-miner.sh)"</code> with <code>./miner-cuda12</code>.</p><p>To keep it running after you close the terminal, start it inside <code>screen -S trai</code>. See the <a href="../linux/">Linux guide</a>.</p></section><section><h2>Windows</h2><p>Extract the <a href="https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/miner-windows-v2.4.11.zip" target="_blank" rel="noopener">Windows ZIP</a>, open Command Prompt in that folder and run:</p><pre dir="ltr" tabindex="0"><code>miner.exe --algorithm tenrai --proxy stratum+tls://fast-hk1.innovpool.com:24243 --address YOUR_TRAI_ADDRESS --worker rig01</code></pre></section><section><h2>HiveOS</h2><p>Add a TRAI wallet in HiveOS, import this flight sheet, select the wallet and apply it to your rig. Keep <code>%WAL%</code> in the template.</p><pre dir="ltr" tabindex="0"><code>{
   "name": "InnovPool_TRAI",
   "isFavorite": false,
   "items": [
@@ -82,7 +82,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
         "url": "stratum+tls://fast-hk1.innovpool.com:24243",
         "miner": "pearlfortune",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz",
         "user_config": "--algorithm tenrai"
       },
       "pool_geo": []
@@ -92,7 +92,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
   --name pearl-miner-trai \
   --restart unless-stopped \
   --gpus all \
-  pearlfortune/pearl-miner:v2.4.10 \
+  pearlfortune/pearl-miner:v2.4.11 \
   --algorithm tenrai \
   --proxy stratum+tls://fast-hk1.innovpool.com:24243 \
   --address YOUR_TRAI_ADDRESS \

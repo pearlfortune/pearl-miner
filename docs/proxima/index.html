@@ -61,8 +61,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">PF Miner</a><span aria-hidden="true">/</span><span>Proxima (PROX)</span></nav>
     <h1>Mine Proxima (PROX) with PF Miner</h1>
     <p class="lead">PF Miner mines Proxima with the proxima algorithm on InnovPool. Linux and Docker only.</p>
-    <section><h2>Requirements</h2><ul><li>An NVIDIA GPU on Linux or Docker.</li><li>Your InnovPool account ID: <code>0x</code> followed by 64 hexadecimal digits.</li></ul></section><section><h2>Pools</h2><ul><li><b>InnovPool</b> (recommended): miner fee 1%, uses your InnovPool account ID, <a href="https://prox.innovpool.com/" target="_blank" rel="noopener">website</a></li></ul><p>Repeat <code>--proxy</code> to add backup pools. The miner switches after about 60 seconds offline and returns when the primary recovers.</p></section><section><h2>Linux</h2><p>Replace <code>0xYOUR_ACCOUNT_ID</code> with your account ID and run:</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.10/pearlfortune-v2.4.10.tar.gz
-tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
+    <section><h2>Requirements</h2><ul><li>An NVIDIA GPU on Linux or Docker.</li><li>Your InnovPool account ID: <code>0x</code> followed by 64 hexadecimal digits.</li></ul></section><section><h2>Pools</h2><ul><li><b>InnovPool</b> (recommended): miner fee 1%, uses your InnovPool account ID, <a href="https://prox.innovpool.com/" target="_blank" rel="noopener">website</a></li></ul><p>Repeat <code>--proxy</code> to add backup pools. The miner switches after about 60 seconds offline and returns when the primary recovers.</p></section><section><h2>Linux</h2><p>Replace <code>0xYOUR_ACCOUNT_ID</code> with your account ID and run:</p><pre dir="ltr" tabindex="0"><code>wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.11/pearlfortune-v2.4.11.tar.gz
+tar xzf pearlfortune-v2.4.11.tar.gz &amp;&amp; cd pearlfortune
 
 "$(./pick-miner.sh)" \
   --algorithm proxima \
@@ -70,7 +70,7 @@ tar xzf pearlfortune-v2.4.10.tar.gz &amp;&amp; cd pearlfortune
   --proxy fast-hk2.innovpool.com:19701 \
   --proxy hk.innovpool.com:19701 \
   --address 0xYOUR_ACCOUNT_ID \
-  --worker "$(hostname)"</code></pre><p>On Tesla V100, replace <code>"$(./pick-miner.sh)"</code> with <code>./miner-cuda12</code>.</p><p>To keep it running after you close the terminal, start it inside <code>screen -S prox</code>. See the <a href="../linux/">Linux guide</a>.</p></section><section><h2>Docker</h2><p>Install the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html" target="_blank" rel="noopener">NVIDIA Container Toolkit</a> first, then run:</p><pre dir="ltr" tabindex="0"><code>docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.10 \
+  --worker "$(hostname)"</code></pre><p>On Tesla V100, replace <code>"$(./pick-miner.sh)"</code> with <code>./miner-cuda12</code>.</p><p>To keep it running after you close the terminal, start it inside <code>screen -S prox</code>. See the <a href="../linux/">Linux guide</a>.</p></section><section><h2>Docker</h2><p>Install the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html" target="_blank" rel="noopener">NVIDIA Container Toolkit</a> first, then run:</p><pre dir="ltr" tabindex="0"><code>docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.11 \
   --algorithm proxima \
   --proxy fast-hk1.innovpool.com:19701 \
   --proxy fast-hk2.innovpool.com:19701 \
