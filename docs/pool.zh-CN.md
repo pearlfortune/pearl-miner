@@ -17,7 +17,7 @@ PRL 的 443 端口支持 SSL，不需要密码。不过请按各示例的写法�
 
 ## 矿池手续费（PRL）
 
-在 [PRL 矿池概览](https://pearlfortune.org/pearl/) 的矿池占比卡片查看当前 PPS 和 PPLNS 费率。使用 PF Miner 连接 PF 矿池可免软件开发者费，矿池手续费仍按所选结算方式收取。
+在 [PRL 矿池概览](https://pearlfortune.org/pearl/) 查看当前 PPS 和 PPLNS 费率。使用 PF Miner 连接 PF 矿池可免软件开发者费，矿池手续费仍按所选结算方式收取。
 
 | 结算方式 | 收益计算 |
 | --- | --- |
