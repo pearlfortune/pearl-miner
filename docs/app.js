@@ -14,7 +14,7 @@ const rg = (pre, post, list) => {
 };
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1, rec: 1 },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/pearl/', webLabel: 'pearlfortune.org', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1, rec: 1 },
     kx: { n: 'Kryptex', fee: 1, web: 'https://pool.kryptex.com/prl', url: ['stratum+ssl://prl.kryptex.network:8048'] },
     py: { n: 'Peryn', fee: 1, web: 'https://peryn.ai/', url: ['stratum+ssl://pool.peryn.ai:3443'] },
     f2: { n: 'F2Pool', fee: 1, web: 'https://www.f2pool.com/coin/pearl', url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 },
@@ -282,7 +282,7 @@ function render() {
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},(p.fee ? tr('软件抽水 ','Miner fee ') + p.fee + '%' : tr('免软件抽水','No miner fee')))
   ],key => st.pool = key);
   $('poolSite').href = r.p.web;
-  $('poolSite').textContent = r.p.web.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
+  $('poolSite').textContent = (r.p.webLabel || r.p.web.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')) + ' ↗';
   const on = picked(r.p);
   $('serversHint').hidden = r.p.url.length < 2;
   $('servers').replaceChildren(...r.p.url.map((u, i) => {
@@ -346,7 +346,7 @@ function render() {
   if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os],afterRu[r.os])));
   $('success').replaceChildren(icon('ok'), el('div',{},tr('日志出现 ','When you see '),el('code',{},'accepted=true'),
     tr(' 表示矿池已收下份额。',' in the log, the pool has accepted a share. '),
-    ...(r.p.site ? [tr('在 ','Enter your address at '),link('https://pearlfortune.org/','pearlfortune.org'),tr(' 输入地址查算力和收益。',' to check hashrate and earnings.')] :
+    ...(r.p.site ? [tr('在 ','Enter your address at '),link(st.coin === 'prl' ? r.p.web : 'https://pearlfortune.org/','pearlfortune.org'),tr(' 输入地址查算力和收益。',' to check hashrate and earnings.')] :
       [tr('在 '+r.p.n+' 查看收益。','Check earnings on '+r.p.n+'.','Доход смотрите на '+r.p.n+'.')])));
   preview(r);
 }

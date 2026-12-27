@@ -12,7 +12,7 @@ Mine Pearl, Quantus, Tenrai and Proxima with NVIDIA GPUs on Linux, Windows, Hive
 
 | Coin     | Algorithm |  Fee | Recommended pool | Commands                    |
 | -------- | --------- | ---: | ---------------- | --------------------------- |
-| **PRL**  | pearlhash |   1% | PF Pool          | [View](./docs/pearlhash.md) |
+| **PRL**  | pearlhash |   1% | [PF Pool](https://pearlfortune.org/pearl/) | [View](./docs/pearlhash.md) |
 | **QTC**  | quantus   |   2% | PF Pool          | [View](./docs/quantus.md)   |
 | **TRAI** | tenrai    |   1% | InnovPool        | [View](./docs/tenrai.md)    |
 | **PROX** | proxima   |   1% | InnovPool        | [View](./docs/proxima.md)   |

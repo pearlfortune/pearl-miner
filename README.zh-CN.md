@@ -12,7 +12,7 @@
 
 | 币种     | 算法      |  Fee | 推荐矿池  | 启动命令                              |
 | -------- | --------- | ---: | --------- | ------------------------------------- |
-| **PRL**  | pearlhash |   1% | PF 矿池   | [查看命令](./docs/pearlhash.zh-CN.md) |
+| **PRL**  | pearlhash |   1% | [PF 矿池](https://pearlfortune.org/pearl/) | [查看命令](./docs/pearlhash.zh-CN.md) |
 | **QTC**  | quantus   |   2% | PF 矿池   | [查看命令](./docs/quantus.zh-CN.md)   |
 | **TRAI** | tenrai    |   1% | InnovPool | [查看命令](./docs/tenrai.zh-CN.md)    |
 | **PROX** | proxima   |   1% | InnovPool | [查看命令](./docs/proxima.zh-CN.md)   |

@@ -17,7 +17,7 @@ The PRL endpoint on port 443 supports SSL, and no password is needed. Still, use
 
 ## Pool fees (PRL)
 
-Check the Pool Share card on the [PRL pool overview](https://pearlfortune.org/pearl/) for current PPS and PPLNS rates. PF Miner waives its software fee on PF Pool. The pool still charges a fee for the selected payout mode.
+Check the [PRL pool overview](https://pearlfortune.org/pearl/) for current PPS and PPLNS rates. PF Miner waives its software fee on PF Pool. The pool still charges a fee for the selected payout mode.
 
 | Payout mode | How it pays |
 | --- | --- |
